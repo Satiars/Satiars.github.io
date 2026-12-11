@@ -1,0 +1,49 @@
+/* Shared pieces: nav, buttons, wipe reveal, footer, cursor */
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);z-index:50;background:linear-gradient(var(--i0) 30%,rgba(10,10,10,0))}
+.logo{display:flex;align-items:center;gap:12px;font:500 14px var(--body);letter-spacing:.02em}
+.logo i{width:14px;height:14px;background:var(--b);display:block}
+.links{display:flex;align-items:center;gap:clamp(14px,3vw,46px);font:500 14px var(--body);letter-spacing:.02em}
+.links a{display:flex;align-items:center;gap:10px;color:var(--m);min-height:44px}
+.links a.on{color:var(--p)}.links a.on::before{content:"";width:6px;height:6px;background:var(--p)}
+.gh{width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;display:grid;place-items:center;color:var(--p)!important;transition:background .2s}
+.gh:hover{background:var(--i2)}
+.roll{display:inline-flex;overflow:hidden;height:1.25em;line-height:1.25em}
+.roll .rl{display:inline-block;text-shadow:0 1.25em currentColor;transition:transform .42s var(--ease);transition-delay:calc(var(--i)*16ms)}
+a:hover .roll .rl,button:hover .roll .rl{transform:translateY(-1.25em)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;font:600 15px var(--body);border:1px solid var(--p);transition:background .2s,color .2s}
+.btn.solid{background:var(--b);border-color:var(--b)}
+.btn.solid:hover{background:#6d0808}
+.btn.line:hover{background:var(--p);color:var(--i0)}
+.btn.soon{border-color:var(--ln);color:var(--m);cursor:default}
+.btn svg{flex:none}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+/* wipe */
+.wipe{position:relative;display:block}
+.wipe>.wb{position:absolute;inset:-2px -4px;background:var(--b);transform:scaleX(0);transform-origin:left;z-index:2;pointer-events:none}
+.wipe>.wc{display:block}
+.js .wipe>.wc,.js .wipe:not(.ready){opacity:0}
+.js .wipe.done>.wc{opacity:1}
+.js.nomo .wipe,.js.nomo .wipe>.wc{opacity:1}
+/* footer */
+footer{padding:clamp(80px,12vw,160px) var(--g) 32px;border-top:1px solid var(--ln)}
+.ft{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
+.ft h4{font:400 clamp(22px,2vw,28px) var(--body);margin:0 0 22px;color:var(--m)}
+.ft nav{display:grid;gap:6px;text-align:right;font:500 14px var(--body);text-transform:uppercase}
+.ft nav a{min-height:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ln);font:600 14px var(--body)}
+.chip:hover{background:var(--i2)}
+.word{font:900 17.6vw/.8 var(--disp);text-transform:uppercase;margin:clamp(40px,6vw,80px) 0 40px;white-space:nowrap;letter-spacing:-.01em}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--p);pointer-events:none;z-index:99;display:none;place-items:center;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s;mix-blend-mode:difference}
+.cur span{font:600 13px var(--body);color:var(--p);opacity:0;transition:opacity .2s}
+.fine .cur{display:grid}
+.fine,.fine *{cursor:none!important}
+.cur.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--b);mix-blend-mode:normal}
+.cur.big span{opacity:1}
+@media (max-width:760px){
+ .links .roll{font-size:12px}.links{gap:14px}.logo span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.roll .rl{transition:none}}
