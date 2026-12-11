@@ -31,3 +31,4 @@
 .video{position:relative;aspect-ratio:16/9;background:var(--i1);border:1px solid var(--i2);margin-bottom:16px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pcols .btn{margin-bottom:24px}
+.proj .lead figcaption{margin-top:14px}
