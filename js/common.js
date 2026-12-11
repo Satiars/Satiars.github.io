@@ -1,5 +1,5 @@
 // Behaviour every page needs: letter roll, custom cursor, wipe reveals, smooth scroll.
-import { $, $$, prefersReducedMotion, hasFinePointer } from './utils.js';
+import { $, $$, prefersReducedMotion, hasFinePointer, HOVER_EFFECTS } from './utils.js';
 
 const root = document.documentElement;
 export const hasGsap = Boolean(window.gsap && window.ScrollTrigger);
@@ -100,8 +100,10 @@ function initAnchors() {
 
 if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
 if (prefersReducedMotion || !hasGsap) root.classList.add('nomo');
-initLetterRoll();
-initCursor();
+if (HOVER_EFFECTS) {
+  initLetterRoll();
+  initCursor();
+}
 initWipes();
 initSmoothScroll();
 initAnchors();

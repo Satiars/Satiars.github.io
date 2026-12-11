@@ -1,6 +1,6 @@
 // The liquid cursor effect. A canvas holds two pictures (A and B); wherever the
 // pointer has just been, a blob ripples A and bleeds B (or burgundy) through it.
-import { DPR, onFrame } from './utils.js';
+import { DPR, onFrame, HOVER_EFFECTS } from './utils.js';
 
 const TRAIL = 24; // how many recent pointer positions feed the shader
 const LIFE = 1.5; // seconds before a blob fades out
@@ -135,5 +135,5 @@ export function createLiquid(canvas, mode, radius) {
   return effect;
 }
 
-addEventListener('pointermove', (e) => effects.forEach((fx) => fx.touch(e.clientX, e.clientY)), { passive: true });
+if (HOVER_EFFECTS) addEventListener('pointermove', (e) => effects.forEach((fx) => fx.touch(e.clientX, e.clientY)), { passive: true });
 onFrame((dt) => effects.forEach((fx) => fx.frame(dt)));

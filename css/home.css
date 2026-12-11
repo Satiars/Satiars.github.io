@@ -73,3 +73,4 @@
 @media (prefers-reduced-motion:reduce){.chap p{transition:none}.hero-cue b{animation:none}.track{overflow-x:auto}}
 .for-touch{display:none}
 @media (pointer:coarse){.for-touch{display:inline}.for-mouse{display:none}}
+.portrait.static .g{display:none}.portrait.static .col{opacity:1;-webkit-mask-image:none;mask-image:none}

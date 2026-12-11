@@ -1,5 +1,5 @@
 // Home: liquid name, portrait colour reveal, scroll story, project strip, robot teaser.
-import { $, $$, DPR, prefersReducedMotion, fitCanvas, onFrame } from './utils.js';
+import { $, $$, DPR, prefersReducedMotion, fitCanvas, onFrame, HOVER_EFFECTS } from './utils.js';
 import { hasGsap } from './common.js';
 import { createLiquid } from './liquid.js';
 import { drawRobot } from './robot-sprite.js';
@@ -87,6 +87,12 @@ function animateName() {
 /* ---------- Portrait: grey at rest, colour under the cursor ---------- */
 async function initPortrait() {
   const portrait = $('#portrait'), canvas = $('#portrait-canvas');
+  if (!HOVER_EFFECTS) {
+    // show the colour photo on its own
+    canvas.remove();
+    portrait.classList.add('static');
+    return;
+  }
   const images = [$('.g', portrait), $('.col', portrait)];
   try {
     await Promise.all(images.map((img) => img.decode()));
@@ -194,6 +200,7 @@ function drawTeaser(dt) {
 /* ---------- Start ---------- */
 async function start() {
   renderStory();
+  $('.hero-hint').hidden = !HOVER_EFFECTS;
   initPortrait();
   onFrame(drawTeaser);
   const font = document.fonts.load('900 100px "Big Shoulders Display"').catch(() => {});
