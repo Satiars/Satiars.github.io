@@ -24,3 +24,10 @@
 @media (max-width:900px){.pcols,.pidx{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
 .phead{padding-bottom:0}
+.proj .lead img{aspect-ratio:auto;max-height:80vh}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.gallery img{aspect-ratio:auto!important;height:100%!important;max-height:360px}
+.gallery figure{display:flex;flex-direction:column}
+.video{position:relative;aspect-ratio:16/9;background:var(--i1);border:1px solid var(--i2);margin-bottom:16px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pcols .btn{margin-bottom:24px}
