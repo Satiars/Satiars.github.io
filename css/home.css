@@ -3,7 +3,7 @@
 .intro-pull{position:relative;z-index:2;margin-top:-30vh}
 .nomo .intro-pull{margin-top:0}
 .hero-in{position:sticky;top:0;height:100vh;overflow:hidden}
-#nameCv{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;touch-action:pan-y}
+#name-canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;touch-action:pan-y}
 .hero-meta{position:absolute;right:var(--g);top:112px;text-align:right;display:grid;gap:8px}
 .hero-cue{position:absolute;right:var(--g);top:50%;display:flex;align-items:center;gap:10px}
 .hero-cue b{width:40px;height:1px;background:var(--m);display:block;animation:cue 1.8s var(--ease) infinite;transform-origin:left}
@@ -55,7 +55,7 @@
 .teaser{position:relative;min-height:100vh;padding-top:130px;overflow:hidden}
 .teaser h2{font-size:clamp(64px,8.6vw,124px);max-width:900px}
 .teaser p{font-size:19px;color:var(--m);max-width:620px;margin:32px 0 36px}
-#teaseCv{display:block;width:100%;height:220px;margin-top:40px}
+#teaser-canvas{display:block;width:100%;height:220px;margin-top:40px}
 .portrait-fig{margin:0}.portrait-fig figcaption{margin-top:14px}
 .portrait .wc{position:absolute;inset:0}
 .facts-band{padding-top:0}

@@ -1,6 +1,6 @@
 /* robot stage */
 .stage{position:relative;height:min(720px,86vh);min-height:520px;background:var(--floor);border-block:1px solid var(--ln);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-#robCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#robot-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;left:clamp(12px,2.8vw,40px);top:28px;display:flex;background:rgba(10,10,10,.85);border:1px solid var(--ln)}
 .hud div{padding:12px 18px;border-left:1px solid var(--ln)}.hud div:first-child{border:0}
 .hud span{display:block;font:500 10px var(--mono);letter-spacing:.1em;color:var(--m);margin-bottom:6px}
