@@ -171,7 +171,7 @@ function draw({ checkpoint, inGap }) {
   const { width: W, height: H } = fitCanvas(canvas);
   if (!W) return;
   const phone = W <= 760;
-  const y = H * (phone ? 0.36 : 0.64);
+  const y = H * (phone ? 0.36 : 0.74);
   const camera = Math.max(0, robot.x - W * (phone ? 0.3 : 0.42));
   const toScreen = (x) => x - camera;
 

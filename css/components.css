@@ -48,3 +48,4 @@ footer{padding:clamp(80px,12vw,160px) var(--g) 32px;border-top:1px solid var(--l
 }
 @media (prefers-reduced-motion:reduce){.roll .rl{transition:none}}
 .row>.wc{display:flex;flex-wrap:wrap;gap:16px}
+.links .gh{justify-content:center}

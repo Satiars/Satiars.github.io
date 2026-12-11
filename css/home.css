@@ -25,7 +25,7 @@
 /* story */
 .story{height:420vh;position:relative}
 .story-in{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:clamp(32px,6vw,120px);padding:130px var(--g) 48px;align-items:start}
-.year{font:900 clamp(140px,19vw,280px)/.82 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--p);display:block;height:.82em;overflow:hidden}
+.year{font:900 clamp(140px,19vw,280px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--p);display:block;height:1em;overflow:hidden}
 .year span{display:block}
 .year.flip span{animation:yr .55s var(--ease)}
 @keyframes yr{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
@@ -71,3 +71,5 @@
  .strip{height:auto;padding-bottom:60px}.track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);transform:none!important}.card{scroll-snap-align:start}.bar{display:none}
 }
 @media (prefers-reduced-motion:reduce){.chap p{transition:none}.hero-cue b{animation:none}.track{overflow-x:auto}}
+.for-touch{display:none}
+@media (pointer:coarse){.for-touch{display:inline}.for-mouse{display:none}}

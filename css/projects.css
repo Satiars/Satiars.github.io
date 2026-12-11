@@ -7,7 +7,7 @@
 .pidx b{display:block;font:800 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;margin-top:12px}
 .proj{padding-top:clamp(60px,6vw,80px)}
 .proj{scroll-margin-top:60px}.proj+.proj{margin-top:120px}
-.proj figure{margin:0}.proj figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--i1);border:1px solid var(--i2)}
+.proj figure{margin:0}.proj figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--i1);border:1px solid var(--i2)}
 .proj figcaption{margin-top:14px}.proj-head{margin-top:48px}
 .proj h2{font-size:clamp(64px,10vw,150px);margin:16px 0 0}
 .pcols{display:grid;grid-template-columns:minmax(0,720px) minmax(0,480px);justify-content:space-between;gap:48px;margin-top:48px}
