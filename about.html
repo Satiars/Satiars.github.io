@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Satiar Seifi</title>
+<meta name="description" content="Where Satiar Seifi comes from, as a page to read or a robot to drive.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/robot.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/about.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cur" aria-hidden="true"><span>View</span></div>
+
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Satiar Seifi, home"><i></i><span class="logo-t" data-roll>SATIAR SEIFI</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html"><span data-roll>HOME</span></a>
+    <a href="about.html" class="on" aria-current="page"><span data-roll>ABOUT</span></a>
+    <a href="projects.html"><span data-roll>PROJECTS</span></a>
+    <a class="gh" href="https://github.com/Satiars/Satiars.github.io" aria-label="Source code on GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="band ahead">
+    <div>
+      <h1 class="disp">About me</h1>
+      <p class="alede" id="about-lede">I grew up in Baku, finished the IB Diploma at Dunya School in 2025, and now study computer science at ADA University. Most of what I know about working with people came from organizing things outside class.</p>
+    </div>
+    <div class="swrap">
+      <div class="switch" role="group" aria-label="About mode">
+        <button data-mode="read" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4c-1.5-1.2-3.5-1.5-6-1.5v10c2.5 0 4.5.3 6 1.5 1.5-1.2 3.5-1.5 6-1.5v-10c-2.5 0-4.5.3-6 1.5zM8 4v10"/></svg>Read mode</button>
+        <button data-mode="robot" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M8 5V2.5M5.5 9h0M10.5 9h0" stroke-linecap="round" stroke-width="2"/></svg>Robot mode</button>
+      </div>
+      <span class="mono">Your choice is remembered</span>
+    </div>
+  </div>
+
+  <div id="read-mode" class="band read-band">
+    <div class="chs" id="chapters"></div>
+    <h2 class="disp more-title">A few more things</h2>
+    <div class="more">
+      <div><b>Languages</b><p>Persian (native), English (C1), Azerbaijani (B2), German (A2)</p></div>
+      <div><b>Code</b><p>C, C++, C#, Python, Java, HTML and CSS</p></div>
+      <div><b>Tools</b><p>Firebase, VS Code, Figma, Photoshop, Google Workspace</p></div>
+      <div><b>Off the clock</b><p>Football at the Beşiktaş J.K. academy (2022 to 2023), and 3 gold and 1 silver at the World Scholar's Cup Baku Round 2024</p></div>
+    </div>
+  </div>
+
+  <div id="robot-mode" hidden>
+    <div class="stage" id="stage">
+      <canvas id="robot-canvas"></canvas>
+      <div class="hud" aria-live="off">
+        <div><span>SPEED</span><b id="hud-speed">0.00 M/S</b></div>
+        <div><span>DISTANCE</span><b id="hud-distance">0.0 M</b></div>
+        <div><span>GYRO</span><b id="hud-gyro">0°</b></div>
+        <div><span>COLOR</span><b><i id="hud-chip"></i><em id="hud-color">TAPE</em></b></div>
+      </div>
+      <div class="prog"><span id="progress-count">0 / 6</span><div id="progress-boxes"></div></div>
+      <div class="ccard" id="chapter-card" aria-live="polite"></div>
+      <div class="lost" id="lost">Line lost. Sweeping to find it.</div>
+      <div class="readl">Prefer to read?<button data-mode="read">Switch to Read mode <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></button></div>
+      <div class="drive">
+        <button id="drive-back" aria-label="Drive back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2L4 7l5 5"/></svg></button>
+        <div><b>DRIVE</b><span>← → or A / D</span></div>
+        <button id="drive-forward" aria-label="Drive forward"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2l5 5-5 5"/></svg></button>
+      </div>
+      <div class="restart"><button class="btn line" data-restart><span data-roll>Start Over</span></button></div>
+      <div class="fin" id="finish"><div>
+        <span class="mono">Checkpoint 6 of 6</span>
+        <h3>You reached ADA.</h3>
+        <p>That's the whole story so far.</p>
+        <div class="row"><a class="btn solid" href="projects.html"><span data-roll>See My Projects</span></a><button class="btn line" data-restart><span data-roll>Drive Again</span></button></div>
+      </div></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ft">
+    <div>
+      <h4>Thanks for scrolling this far.</h4>
+      <a class="chip" href="https://github.com/Satiars">GitHub</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html"><span data-roll>Home</span></a>
+      <a href="about.html"><span data-roll>About</span></a>
+      <a href="projects.html"><span data-roll>Projects</span></a>
+    </nav>
+  </div>
+  <div class="word" aria-hidden="true">Satiar Seifi</div>
+  <div class="fb mono"><span>© 2026 Satiar Seifi · Made for SITE 1101 at ADA University</span><a href="https://github.com/Satiars/Satiars.github.io">View the source on GitHub</a></div>
+</footer>
+</body>
+</html>
