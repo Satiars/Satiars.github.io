@@ -42,8 +42,8 @@
     </div>
     <div class="swrap">
       <div class="switch" role="group" aria-label="About mode">
-        <button data-mode="read" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4c-1.5-1.2-3.5-1.5-6-1.5v10c2.5 0 4.5.3 6 1.5 1.5-1.2 3.5-1.5 6-1.5v-10c-2.5 0-4.5.3-6 1.5zM8 4v10"/></svg>Read mode</button>
-        <button data-mode="robot" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M8 5V2.5M5.5 9h0M10.5 9h0" stroke-linecap="round" stroke-width="2"/></svg>Robot mode</button>
+        <button type="button" data-mode="read" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4c-1.5-1.2-3.5-1.5-6-1.5v10c2.5 0 4.5.3 6 1.5 1.5-1.2 3.5-1.5 6-1.5v-10c-2.5 0-4.5.3-6 1.5zM8 4v10"/></svg>Read mode</button>
+        <button type="button" data-mode="robot" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M8 5V2.5M5.5 9h0M10.5 9h0" stroke-linecap="round" stroke-width="2"/></svg>Robot mode</button>
       </div>
       <span class="mono">Your choice is remembered</span>
     </div>
@@ -72,18 +72,18 @@
       <div class="prog"><span id="progress-count">0 / 6</span><div id="progress-boxes"></div></div>
       <div class="ccard" id="chapter-card" aria-live="polite"></div>
       <div class="lost" id="lost">Line lost. Sweeping to find it.</div>
-      <div class="readl">Prefer to read?<button data-mode="read">Switch to Read mode <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></button></div>
+      <div class="readl">Prefer to read?<button type="button" data-mode="read">Switch to Read mode <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></button></div>
       <div class="drive">
-        <button id="drive-back" aria-label="Drive back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2L4 7l5 5"/></svg></button>
+        <button type="button" id="drive-back" aria-label="Drive back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2L4 7l5 5"/></svg></button>
         <div><b>DRIVE</b><span>← → or A / D</span></div>
-        <button id="drive-forward" aria-label="Drive forward"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2l5 5-5 5"/></svg></button>
+        <button type="button" id="drive-forward" aria-label="Drive forward"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2l5 5-5 5"/></svg></button>
       </div>
-      <div class="restart"><button class="btn line" data-restart><span data-roll>Start Over</span></button></div>
+      <div class="restart"><button type="button" class="btn line" data-restart><span data-roll>Start Over</span></button></div>
       <div class="fin" id="finish"><div>
         <span class="mono">Checkpoint 6 of 6</span>
         <h3>You reached ADA.</h3>
         <p>That's the whole story so far.</p>
-        <div class="row"><a class="btn solid" href="projects.html"><span data-roll>See My Projects</span></a><button class="btn line" data-restart><span data-roll>Drive Again</span></button></div>
+        <div class="row"><a class="btn solid" href="projects.html"><span data-roll>See My Projects</span></a><button type="button" class="btn line" data-restart><span data-roll>Drive Again</span></button></div>
       </div></div>
     </div>
   </div>
