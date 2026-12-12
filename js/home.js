@@ -100,7 +100,9 @@ onFrame(heroFrame);
 if (hasGsap && !prefersReducedMotion) {
   const { gsap, ScrollTrigger } = window;
   ScrollTrigger.matchMedia({
-    '(min-width: 901px)': () => {
+    // pin only where a card fits on screen; elsewhere the row scrolls by itself
+    '(min-width: 901px) and (min-height: 700px)': () => {
+      root.classList.add('pin');
       const track = $('#track');
       const distance = () => Math.max(0, track.scrollWidth - innerWidth);
       gsap.to(track, {
@@ -108,6 +110,7 @@ if (hasGsap && !prefersReducedMotion) {
         ease: 'none',
         scrollTrigger: { trigger: '#strip', start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
       });
+      return () => root.classList.remove('pin');
     },
   });
 }

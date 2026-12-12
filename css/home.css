@@ -28,15 +28,21 @@
 .portrait .col{-webkit-mask-image:url(../assets/img/wave-band.svg);mask-image:url(../assets/img/wave-band.svg);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation:sweep 11s var(--ease) 3s infinite}
 @keyframes sweep{0%{-webkit-mask-position:0 0;mask-position:0 0}55%,100%{-webkit-mask-position:0 100%;mask-position:0 100%}}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:clamp(64px,8vw,110px);padding-top:clamp(48px,6vw,70px);border-top:1px solid var(--ln)}
-.facts b{display:block;font-size:clamp(48px,5vw,72px);margin-bottom:10px}
+.facts b{display:block;font-size:clamp(40px,4.6vw,72px);margin-bottom:10px}
 .facts span{display:block;color:var(--m);font-size:15px;max-width:250px}
+/* the facts sit in the intro column, between the text and the buttons */
+.intro .lede{margin-bottom:36px}
+.intro .facts{grid-template-columns:1fr 1fr;gap:28px clamp(20px,3vw,40px);max-width:600px;margin:0 0 44px;padding-top:32px}
+.intro .facts b{font-size:clamp(34px,3.4vw,52px);margin-bottom:6px}
 
 /* project strip: pins on desktop and the cards slide sideways */
 .strip{padding:clamp(64px,8vw,110px) 0;overflow:hidden}
 .strip-head{padding:0 var(--g);margin-bottom:56px}
 .strip-head h2{font-size:clamp(48px,6.4vw,92px)}
 .strip-head p{color:var(--m);font-size:clamp(16px,1.4vw,20px);max-width:620px;margin:16px 0 0}
-.track{display:flex;gap:40px;padding:0 var(--g);width:max-content}
+/* without the pin (short screens, reduced motion) the row scrolls sideways by itself */
+.track{display:flex;gap:40px;padding:0 var(--g) 16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.track .card{scroll-snap-align:start}
 .card{position:relative;flex:none;width:min(520px,80vw);border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.08);transition:background .22s var(--ease),border-color .22s}
 .card .media{aspect-ratio:520/330;background:linear-gradient(#142145,#080d1a)}
 .card .media img{width:100%;height:100%;object-fit:cover;display:block}
@@ -47,7 +53,7 @@
 .card p{margin:0 0 26px;color:var(--m);line-height:1.5}
 .card .more{font:500 15px var(--body)}
 .card:hover{background:#0e1730;border-color:rgba(255,255,255,.14)}
-.card:hover .lip{transform:translateY(-6px);fill:#0e1730}
+.card:hover .lip{fill:#0e1730}
 
 /* robot teaser */
 .teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
@@ -56,13 +62,26 @@
 .floor{aspect-ratio:560/400;border-radius:var(--r);background:#0a0f1c;border:1px solid rgba(255,255,255,.08);overflow:hidden}
 #teaser-canvas{width:100%;height:100%;display:block}
 
+/* pinned (html.pin, set by home.js): the whole section fits one screen, and the
+   photos give up height first so a card is never cut off at the bottom */
+.pin .strip{height:100vh;height:100svh;padding:clamp(84px,11vh,110px) 0 clamp(20px,4vh,48px);display:flex;flex-direction:column}
+.pin .strip-in{flex:1;min-height:0;display:flex;flex-direction:column}
+.pin .strip-head{margin-bottom:clamp(16px,4vh,56px)}
+.pin .strip-head h2{font-size:clamp(40px,min(6.4vw,9vh),92px)}
+.pin .track{flex:1;min-height:0;align-items:flex-start;width:max-content;overflow:visible;padding-bottom:0}
+.pin .card{display:flex;flex-direction:column;max-height:100%}
+.pin .card .media{flex:0 1 330px;min-height:90px;aspect-ratio:auto}
+.pin .card .lip{flex:none}
+.pin .card .body{flex:none}
+
 @media (max-width:900px){
  .hero{height:150vh}
  .intro-grid{grid-template-columns:1fr}
  .portrait{max-width:420px}
- .facts{grid-template-columns:1fr 1fr}
+ .facts{grid-template-columns:1fr 1fr;gap:28px 20px}
+ .facts b{font-size:clamp(30px,9.5vw,56px)}
  .teaser{grid-template-columns:1fr}
- .track{flex-direction:column;width:auto}
+ .track{flex-direction:column;width:auto;overflow:visible;padding-bottom:0}
  .card{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.portrait .col{animation:none;-webkit-mask-position:0 50%;mask-position:0 50%}.cue i{animation:none}}
