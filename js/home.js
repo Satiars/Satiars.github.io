@@ -34,16 +34,19 @@ const start = performance.now();
 const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
 let depthNow = -1;
 
-if (prefersReducedMotion) {
-  name.classList.add('in');
-  depth(1);
-  root.classList.add('ui');
-  startWaves(0);
-} else {
-  setTimeout(() => name.classList.add('in'), 400);
-  setTimeout(() => root.classList.add('ui'), 2800);
-  startWaves(1800);
-}
+// the intro waits for the loading ring (js/loader.js), so it never plays half-loaded
+(window.siteReady ?? Promise.resolve()).then(() => {
+  if (prefersReducedMotion) {
+    name.classList.add('in');
+    depth(1);
+    root.classList.add('ui');
+    startWaves(0);
+  } else {
+    setTimeout(() => name.classList.add('in'), 400);
+    setTimeout(() => root.classList.add('ui'), 2800);
+    startWaves(1800);
+  }
+});
 
 /* ---------- Scrolling out of the hero ----------
    The name shrinks into the nav brand while the waves flatten and sink. */

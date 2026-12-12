@@ -120,6 +120,7 @@ initPageCover();
 // wait for the fonts (so line splitting measures the real heading widths) and for
 // every page script to run (so content they add is included)
 Promise.all([
+  window.siteReady ?? Promise.resolve(),
   document.fonts?.ready ?? Promise.resolve(),
   new Promise((resolve) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', resolve) : resolve())),
 ]).then(initReveals);

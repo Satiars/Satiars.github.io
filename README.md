@@ -17,6 +17,7 @@ css/
   components.css    wave canvas, glass nav, buttons, reveals, footer, page-change cover
   home.css, about.css, robot.css, projects.css
 js/
+  loader.js         loading ring, shown only on a slow connection
   common.js         runs on every page: reveals, smooth scroll, footer, page change
   layers.js         the WebGL wave background
   home.js           Home: 3D name, project strip, robot teaser

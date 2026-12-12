@@ -41,7 +41,7 @@ function updateWaves() { setWaveScroll(scrollY / Math.max(1, head.offsetHeight))
 
 addEventListener('scroll', () => { updateRail(); updateWaves(); }, { passive: true });
 addEventListener('resize', updateRail);
-startWaves(prefersReducedMotion ? 0 : 150);
+(window.siteReady ?? Promise.resolve()).then(() => startWaves(prefersReducedMotion ? 0 : 150));
 
 /* ---------- Read mode / Robot mode ---------- */
 function setMode(mode) {

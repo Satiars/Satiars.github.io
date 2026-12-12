@@ -5,7 +5,7 @@ import { startWaves, setWaveScroll } from './layers.js';
 const head = $('.phead');
 const updateWaves = () => setWaveScroll(scrollY / Math.max(1, head.offsetHeight));
 addEventListener('scroll', updateWaves, { passive: true });
-startWaves(prefersReducedMotion ? 0 : 150);
+(window.siteReady ?? Promise.resolve()).then(() => startWaves(prefersReducedMotion ? 0 : 150));
 updateWaves();
 
 // "2,547 / 2,550" counts up from 0 over about a second
