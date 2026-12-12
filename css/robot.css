@@ -42,4 +42,16 @@
  .lost{top:46%}
  .ccard{left:8px;right:8px;width:auto;bottom:100px;max-height:42%;padding:18px}
 }
+/* short screens such as phones held sideways: everything has to fit in one low screen */
+@media (max-height:560px) and (orientation:landscape){
+ .stage{min-height:0}
+ .hud{top:64px;left:12px;right:auto}.hud div{padding:7px 12px;min-width:0;flex:none}.hud span{font-size:9px;margin-bottom:3px}.hud b{font-size:12px}
+ .prog{top:auto;bottom:16px;left:12px}.prog .bar{width:120px}
+ .readl{display:none}
+ .lost{top:auto;bottom:74px}
+ .ccard{left:auto;right:12px;top:64px;bottom:76px;width:min(380px,46%);max-height:none;padding:14px 18px}
+ .ccard h3{font-size:24px;margin:6px 0}.ccard p{font-size:14px}
+ .drive{bottom:10px}.drive button{width:44px;height:44px}.drive div{padding:2px 14px}
+ .fin>div{padding:18px 22px;max-height:calc(100% - 24px);overflow:auto}.fin h3{font-size:32px;margin:6px 0}.fin p{margin-bottom:14px}
+}
 @media (prefers-reduced-motion:reduce){.ccard{transition:none}.stage{animation:none}}
