@@ -1,8 +1,9 @@
-/* Loading ring.
-   Runs as a plain script straight after the #loader markup, so it starts before
-   anything else. If the page is ready within SHOW_AFTER ms nobody sees it. On a
-   slow network the ring appears and fills as the fonts, scripts and photos arrive,
-   then fades out. window.siteReady resolves when the page may start its intro. */
+/* Loading screen.
+   The page starts behind a black #loader screen (inline CSS in the head), so no
+   text shows before we know how fast the connection is. If everything is ready
+   within SHOW_AFTER ms the black screen just fades away. Otherwise, or straight
+   away on a connection the browser reports as slow, the ring appears and fills as
+   the fonts, scripts and photos arrive, then the screen fades out. window.siteReady resolves when the page may start its intro. */
 (function () {
   var SHOW_AFTER = 350;   // ms before the ring is worth showing
   var GIVE_UP = 10000;    // never hold the page longer than this
@@ -29,12 +30,15 @@
   part(0.25, domReady);   // page scripts have run
   part(0.40, pageLoaded); // photos and everything else
 
-  var showTimer = setTimeout(function () {
-    if (finished) return;
+  function showRing() {
+    if (finished || visible) return;
     visible = true;
     loader.classList.add('show');
     requestAnimationFrame(draw);
-  }, SHOW_AFTER);
+  }
+  var net = navigator.connection;
+  var slowNet = net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
+  var showTimer = setTimeout(showRing, slowNet ? 0 : SHOW_AFTER);
   setTimeout(function () { progress = 1; done(); }, GIVE_UP);
 
   var last = 0;
@@ -53,13 +57,13 @@
   function done() {
     if (finished) return;
     finished = true;
-    if (!visible) { clearTimeout(showTimer); loader.remove(); resolveReady(); }
+    if (!visible) { clearTimeout(showTimer); hide(); }
     // if the ring is showing, draw() finishes filling it and then calls hide()
   }
 
   function hide() {
     loader.classList.add('gone');
     resolveReady();
-    setTimeout(function () { loader.remove(); }, reduce ? 0 : 700);
+    setTimeout(function () { loader.remove(); }, reduce ? 0 : 500);
   }
 })();
