@@ -4,8 +4,8 @@ My CV site for SITE 1101 (Principles of Information Systems) at ADA University. 
 
 ## Pages
 
-- **Home** (`index.html`): a liquid name that ripples under the cursor, a portrait that turns from grey to colour, and a scroll through my story and projects.
-- **About** (`about.html`): my background, in two modes. Read mode is a normal page. Robot mode is a small game where you drive a LEGO EV3 along tape and each checkpoint opens a chapter. It is based on our line follower from Project 3.
+- **Home** (`index.html`): my name in 3D over slow blue wave layers. It shrinks into the nav as you scroll, then come a short intro, a few facts, my projects sliding sideways and a robot teaser.
+- **About** (`about.html`): my background, in two modes. Read mode is seven chapters on a timeline. Robot mode is a small game where you drive a LEGO EV3 along tape and each checkpoint opens a chapter. It is based on our line follower from Project 3.
 - **Projects** (`projects.html`): the three team projects from the course.
 
 ## Structure
@@ -14,17 +14,18 @@ My CV site for SITE 1101 (Principles of Information Systems) at ADA University. 
 index.html, about.html, projects.html
 css/
   base.css          colours, fonts, resets
-  components.css    nav, buttons, footer, cursor, wipe effect
+  components.css    wave canvas, glass nav, buttons, reveals, footer, page-change cover
   home.css, about.css, robot.css, projects.css
 js/
-  common.js         runs on every page: link roll, cursor, reveals, smooth scroll
-  home.js           Home animations
-  about.js          Read / Robot mode switch
+  common.js         runs on every page: reveals, smooth scroll, footer, page change
+  layers.js         the WebGL wave background
+  home.js           Home: 3D name, project strip, robot teaser
+  projects.js       Projects: header waves, counting stats
+  about.js          chapters, timeline rail, Read / Robot mode switch
   robot.js          the Robot mode game
   robot-sprite.js   draws the robot
-  liquid.js         WebGL liquid effect
   utils.js          small shared helpers
-  data/chapters.js  About page text, used in both modes and on Home
+  data/chapters.js  About page text and tape colours, used in both modes
 assets/img/         photos and illustrations
 ```
 
@@ -40,4 +41,4 @@ Then open <http://localhost:5500>.
 
 ## Built with
 
-[GSAP](https://gsap.com) with ScrollTrigger for scroll animation, [Lenis](https://lenis.dev) for smooth scrolling, and the Big Shoulders Display and Geist fonts. I designed it in Figma and built it with help from Claude.
+[GSAP](https://gsap.com) with ScrollTrigger for scroll animation, [Lenis](https://lenis.dev) for smooth scrolling, and the DM Serif Display and Geist fonts. I designed it in Figma and built it with help from Claude.
