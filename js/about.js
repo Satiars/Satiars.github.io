@@ -1,6 +1,8 @@
-// About: renders the chapters and switches between Read mode and Robot mode.
-import { $, $$, store } from './utils.js';
+// About: renders the chapters, fills the rail as you scroll, and switches between
+// Read mode and Robot mode.
+import { $, $$, store, prefersReducedMotion } from './utils.js';
 import { scrollToElement, lenis } from './common.js';
+import { startWaves, setWaveScroll } from './layers.js';
 import { CHAPTERS } from './data/chapters.js';
 import { setRobotRunning } from './robot.js';
 
@@ -10,13 +12,38 @@ const LEDE = {
   robot: 'Drive the robot along the tape. Each checkpoint it reads opens a chapter.',
 };
 
-$('#chapters').innerHTML = CHAPTERS.map((ch, i) => `
-  <section class="ch">
-    <div class="rail"><div class="cp">${i + 1}</div><i></i></div>
-    <div><span class="mono">${ch.when}</span><h2 class="disp">${ch.title}</h2></div>
-    <p>${ch.text}</p>
-  </section>`).join('');
+/* ---------- Chapters and the rail ---------- */
+const list = $('#chapters');
+list.insertAdjacentHTML('beforeend', CHAPTERS.map((ch, i) => `
+  <li class="ch" style="--c:${ch.colour}">
+    <span class="n">${String(i + 1).padStart(2, '0')}</span>
+    <span class="dot" aria-hidden="true"></span>
+    <div data-rise>
+      <span class="when">${ch.when}</span>
+      <h3>${ch.title}</h3>
+      <p>${ch.text}</p>
+    </div>
+  </li>`).join(''));
 
+const rows = $$('.ch', list);
+function updateRail() {
+  // the rail fills up to the middle of the screen; each dot lights when the fill reaches it
+  const box = list.getBoundingClientRect();
+  const line = innerHeight * 0.6;
+  const fill = Math.min(1, Math.max(0, (line - box.top) / box.height));
+  list.style.setProperty('--fill', fill.toFixed(4));
+  rows.forEach((row) => row.classList.toggle('lit', row.getBoundingClientRect().top < line));
+}
+
+/* ---------- Header waves ---------- */
+const head = $('.phead');
+function updateWaves() { setWaveScroll(scrollY / Math.max(1, head.offsetHeight)); }
+
+addEventListener('scroll', () => { updateRail(); updateWaves(); }, { passive: true });
+addEventListener('resize', updateRail);
+startWaves(prefersReducedMotion ? 0 : 150);
+
+/* ---------- Read mode / Robot mode ---------- */
 function setMode(mode) {
   const robot = mode === 'robot';
   $('#read-mode').hidden = robot;
@@ -26,7 +53,8 @@ function setMode(mode) {
   store.set('aboutMode', mode);
   setRobotRunning(robot);
   lenis?.resize();
-  if (robot) scrollToElement($('#stage'));
+  updateRail();
+  if (robot) scrollToElement($('#stage'), 0);
 }
 
 $$('[data-mode]').forEach((button) => button.addEventListener('click', () => {
@@ -38,3 +66,4 @@ $$('[data-mode]').forEach((button) => button.addEventListener('click', () => {
 const saved = store.get('aboutMode') === 'robot' ? 'robot' : 'read';
 setMode(location.hash === '#robot' ? 'robot' : saved);
 addEventListener('hashchange', () => { if (location.hash === '#robot') setMode('robot'); });
+updateWaves();

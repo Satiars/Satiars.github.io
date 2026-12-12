@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/about.css">
@@ -22,87 +22,105 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="cur" aria-hidden="true"><span>View</span></div>
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 1440 82" preserveAspectRatio="none"><path fill="#0d2058" d="M0 50C300 10 620 8 900 36s380 40 540 20V82H0z"/></svg><div></div></div>
 
 <header class="nav">
-  <a class="logo" href="index.html" aria-label="Satiar Seifi, home"><i></i><span class="logo-t" data-roll>SATIAR SEIFI</span></a>
-  <nav class="links" aria-label="Main">
-    <a href="index.html"><span data-roll>HOME</span></a>
-    <a href="about.html" class="on" aria-current="page"><span data-roll>ABOUT</span></a>
-    <a href="projects.html"><span data-roll>PROJECTS</span></a>
-    <a class="gh" href="https://github.com/Satiars/Satiars.github.io" aria-label="Source code on GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a class="brand" id="brand" href="index.html" aria-label="Satiar Seifi, home">Satiar</a>
+  <nav class="pill" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="on" aria-current="page">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="https://github.com/Satiars/Satiars.github.io" aria-label="Source code on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="gh-t">GitHub</span></a>
   </nav>
 </header>
 
 <main id="main">
-<div class="band ahead">
+<section class="phead about-head" id="top">
+  <div class="phead-in">
     <div>
-      <h1 class="disp">About me</h1>
-      <p class="alede" id="about-lede">I grew up in Baku, finished the IB Diploma at Dunya School in 2025, and now study computer science at ADA University. Most of what I know about working with people came from organizing things outside class.</p>
-    </div>
-    <div class="swrap">
-      <div class="switch" role="group" aria-label="About mode">
-        <button type="button" data-mode="read" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4c-1.5-1.2-3.5-1.5-6-1.5v10c2.5 0 4.5.3 6 1.5 1.5-1.2 3.5-1.5 6-1.5v-10c-2.5 0-4.5.3-6 1.5zM8 4v10"/></svg>Read mode</button>
-        <button type="button" data-mode="robot" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M8 5V2.5M5.5 9h0M10.5 9h0" stroke-linecap="round" stroke-width="2"/></svg>Robot mode</button>
+      <h1 class="serif title" data-mask>About me</h1>
+      <p class="lede" id="about-lede" data-rise>I grew up in Baku, finished the IB Diploma at Dunya School in 2025, and now study computer science at ADA University. Most of what I know about working with people came from organizing things outside class.</p>
+      <div class="switch" role="group" aria-label="About mode" data-rise>
+        <button type="button" data-mode="read" aria-pressed="true">Read mode</button>
+        <button type="button" data-mode="robot" aria-pressed="false">Robot mode</button>
       </div>
-      <span class="mono">Your choice is remembered</span>
+      <span class="mono remember" data-rise>Your choice is remembered</span>
     </div>
+    <figure class="about-photo" data-rise><img src="assets/img/portrait-colour.jpg" alt="Satiar Seifi" width="1200" height="1800"></figure>
   </div>
+</section>
 
-  <div id="read-mode" class="band read-band">
-    <div class="chs" id="chapters"></div>
-    <h2 class="disp more-title">A few more things</h2>
-    <div class="more">
-      <div><b>Languages</b><p>Persian (native), English (C1), Azerbaijani (B2), German (A2)</p></div>
-      <div><b>Code</b><p>C, C++, C#, Python, Java, HTML and CSS</p></div>
-      <div><b>Tools</b><p>Firebase, VS Code, Figma, Photoshop, Google Workspace</p></div>
-      <div><b>Off the clock</b><p>Football at the Beşiktaş J.K. academy (2022 to 2023), and 3 gold and 1 silver at the World Scholar's Cup Baku Round 2024</p></div>
+<div id="read-mode">
+  <section class="band chapters-band">
+    <h2 class="serif sec" data-mask>Seven chapters</h2>
+    <p class="sub" data-rise>The same seven stops the robot reads in Robot mode, each with its tape colour.</p>
+    <ol class="chs" id="chapters"><li class="rail-fill" aria-hidden="true"></li></ol>
+  </section>
+  <section class="band also">
+    <h2 class="serif sec" data-mask>Also</h2>
+    <div class="also-grid" data-stagger>
+      <div><h3>Languages</h3><p>Persian (native), English (C1), Azerbaijani (B2), German (A2)</p></div>
+      <div><h3>Code</h3><p>C, C++, C#, Python, Java, HTML and CSS</p></div>
+      <div><h3>Tools</h3><p>Firebase, VS Code, Figma, Photoshop, Google Workspace</p></div>
+      <div><h3>Off the clock</h3><p>I enjoy playing sports and going to the gym. When I feel like it, I DJ in my free time as well.</p></div>
     </div>
-  </div>
+  </section>
+</div>
 
-  <div id="robot-mode" hidden>
-    <div class="stage" id="stage">
-      <canvas id="robot-canvas"></canvas>
-      <div class="hud" aria-live="off">
-        <div><span>SPEED</span><b id="hud-speed">0.00 M/S</b></div>
-        <div><span>DISTANCE</span><b id="hud-distance">0.0 M</b></div>
-        <div><span>GYRO</span><b id="hud-gyro">0°</b></div>
-        <div><span>COLOR</span><b><i id="hud-chip"></i><em id="hud-color">TAPE</em></b></div>
-      </div>
-      <div class="prog"><span id="progress-count">0 / 6</span><div id="progress-boxes"></div></div>
-      <div class="ccard" id="chapter-card" aria-live="polite"></div>
-      <div class="lost" id="lost">Line lost. Sweeping to find it.</div>
-      <div class="readl">Prefer to read?<button type="button" data-mode="read">Switch to Read mode <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></button></div>
-      <div class="drive">
-        <button type="button" id="drive-back" aria-label="Drive back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2L4 7l5 5"/></svg></button>
-        <div><b>DRIVE</b><span>← → or A / D</span></div>
-        <button type="button" id="drive-forward" aria-label="Drive forward"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2l5 5-5 5"/></svg></button>
-      </div>
-      <div class="restart"><button type="button" class="btn line" data-restart><span data-roll>Start Over</span></button></div>
-      <div class="fin" id="finish"><div>
-        <span class="mono">Checkpoint 6 of 6</span>
-        <h3>You reached ADA.</h3>
-        <p>That's the whole story so far.</p>
-        <div class="row"><a class="btn solid" href="projects.html"><span data-roll>See My Projects</span></a><button type="button" class="btn line" data-restart><span data-roll>Drive Again</span></button></div>
-      </div></div>
+<div id="robot-mode" hidden>
+  <div class="stage" id="stage">
+    <canvas id="robot-canvas"></canvas>
+    <div class="hud" aria-live="off">
+      <div><span>SPEED</span><b id="hud-speed">0.00 m/s</b></div>
+      <div><span>DISTANCE</span><b id="hud-distance">0.0 m</b></div>
+      <div><span>GYRO</span><b id="hud-gyro">0°</b></div>
+      <div><span>COLOR</span><b><i id="hud-chip"></i><em id="hud-color">Tape</em></b></div>
     </div>
+    <div class="ccard" id="chapter-card" aria-live="polite"></div>
+    <div class="lost" id="lost">Line lost. Sweeping to find it.</div>
+    <div class="prog"><span id="progress-count">0 of 7 checkpoints</span><div class="bar"><i id="progress-bar"></i></div></div>
+    <div class="drive">
+      <button type="button" id="drive-back" aria-label="Drive back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2L4 7l5 5"/></svg></button>
+      <div><b>Drive</b><span>← → or A / D</span></div>
+      <button type="button" id="drive-forward" aria-label="Drive forward"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2l5 5-5 5"/></svg></button>
+    </div>
+    <div class="readl">Prefer to read? <button type="button" data-mode="read">Switch to Read mode</button></div>
+    <div class="fin" id="finish"><div>
+      <span class="mono" id="finish-count">All checkpoints read</span>
+      <h3 class="serif">You reached ADA.</h3>
+      <p>That's the whole story so far.</p>
+      <div class="row"><a class="btn solid" href="projects.html">See my projects</a><button type="button" class="btn glass" data-restart>Drive again</button></div>
+    </div></div>
   </div>
+</div>
 </main>
 
 <footer>
   <div class="ft">
     <div>
-      <h4>Thanks for scrolling this far.</h4>
-      <a class="chip" href="https://github.com/Satiars">GitHub</a>
+      <p>Computer science student at ADA University, Baku</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="https://github.com/Satiars">GitHub</a>
+        <a href="https://www.linkedin.com/in/satiar-seifi">LinkedIn</a>
+      </nav>
     </div>
-    <nav aria-label="Footer">
-      <a href="index.html"><span data-roll>Home</span></a>
-      <a href="about.html"><span data-roll>About</span></a>
-      <a href="projects.html"><span data-roll>Projects</span></a>
-    </nav>
+    <a class="src" href="https://github.com/Satiars/Satiars.github.io">View the source on GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
   </div>
-  <div class="word" aria-hidden="true">Satiar Seifi</div>
-  <div class="fb mono"><span>© 2026 Satiar Seifi · Made for SITE 1101 at ADA University</span><a href="https://github.com/Satiars/Satiars.github.io">View the source on GitHub</a></div>
+  <div class="fwrap">
+    <div class="fword" aria-hidden="true">Satiar</div>
+    <svg class="fwaves" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a8a"/><stop offset="1" stop-color="#0a1840"/></linearGradient></defs>
+    <path fill="#070c19" d="M0 40C220 10 420 18 640 46s470 40 800-6V260H0z"/>
+    <path fill="#0a1430" d="M0 110c260-36 520-30 780 0s470 22 660-20V260H0z"/>
+    <path fill="#0d1d4a" d="M0 170c300-30 560-26 820 2s420 18 620-12V260H0z"/>
+    <path fill="url(#fw)" d="M0 220c280-22 600-20 860 4s400 12 580-8V260H0z"/>
+  </svg>
+    <div class="fcopy"><span>© 2026 Satiar Seifi. Made for SITE 1101 at ADA University.</span></div>
+  </div>
 </footer>
 </body>
 </html>
