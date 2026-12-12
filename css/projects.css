@@ -36,3 +36,4 @@
 .thumbs.tall{grid-template-columns:repeat(3,1fr)}
 .thumbs.tall .shot img{aspect-ratio:2/3}
 @media (max-width:560px){.thumbs.tall{grid-template-columns:1fr 1fr}}
+.flip .pwide{order:3}

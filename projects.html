@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Satiar Seifi</title>
-<meta name="description" content="Three team projects from SITE 1101 at ADA University (logic gates, Hour of AI and an EV3 line follower) and a summer internship at Saya Group.">
+<meta name="description" content="Projects by Satiar Seifi: three SITE 1101 team projects at ADA University, a summer internship at Saya Group, the Lab Tracker web app and a wind turbine experiment.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/favicon-16.png" sizes="16x16" type="image/png">
@@ -63,12 +63,14 @@ html{background:#000}
   <div class="phead-in solo">
     <div>
       <h1 class="serif title" data-mask>Projects</h1>
-      <p class="lede" data-rise>Three team projects from SITE 1101, Principles of Information Systems, at ADA University in fall 2026, where I was team leader on all three. Before that, a summer internship building control panels for electrical substations.</p>
+      <p class="lede" data-rise>Three team projects from SITE 1101, Principles of Information Systems, at ADA University in fall 2026, where I was team leader on all three. Alongside them: a summer internship building control panels for electrical substations, a web app I built for a school science lab, and an experiment on wind turbines.</p>
       <nav class="jump mono" aria-label="Projects on this page" data-rise>
         <a href="#p1"><b>01</b> Logic gates</a>
         <a href="#p2"><b>02</b> Hour of AI</a>
         <a href="#p3"><b>03</b> EV3 line follower</a>
         <a href="#p4"><b>04</b> Saya Group internship</a>
+        <a href="#p5"><b>05</b> Lab Tracker</a>
+        <a href="#p6"><b>06</b> Wind turbines</a>
       </nav>
     </div>
   </div>
@@ -83,7 +85,6 @@ html{background:#000}
     <div class="pmedia" data-rise>
       <figure class="shot"><img src="assets/img/p1-breadboard.jpg" alt="Our breadboard with the transistor gates wired up and the output LED lit" width="1600" height="798"></figure>
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vOdbpaUXt1M" title="Project 1 video: logic gates from transistors" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <figure class="shot small"><img src="assets/img/project-1-logic-gates.svg" alt="Circuit diagram of the NOT, AND and OR gates" width="1600" height="900" loading="lazy"><figcaption class="mono">The three gates as circuits: NOT, AND and OR</figcaption></figure>
     </div>
     <div class="ptext">
       <div class="kicker" data-rise><b>01</b>Hardware</div>
@@ -170,6 +171,55 @@ html{background:#000}
       <p data-rise>In the summer of 2024 I interned at Saya Group in Tabriz, on site every day of my break. I assembled three electrical panels that will be installed at substations around the country.</p>
       <p data-rise>The panels are RTUs (Remote Terminal Units), which monitor and control equipment in the country's power distribution network. My mentors and supervisors walked me through the work, and I learned a lot that I'll take into computer science.</p>
       <div data-rise><ul class="tags"><li>RTU panels</li><li>Electrical wiring</li><li>On-site internship</li></ul></div>
+    </div>
+  </article>
+
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" stroke="#3d63c9" d="M0 18C320 2 620 4 900 22s380 28 540 18"/>
+    <path pathLength="1" stroke="rgba(255,255,255,.12)" d="M0 34C300 22 640 22 920 38s360 20 520 12"/>
+  </svg>
+  <article class="proj" id="p5">
+    <div class="pmedia" data-rise>
+      <figure class="shot"><img src="assets/img/p5-lab-tracker.jpg" alt="Lab Tracker title card: live dashboard, expiry timeline, storage safety checks, loans and breakages, search and export, roles and themes" width="1600" height="900" loading="lazy"><figcaption class="mono">The six main parts of Lab Tracker</figcaption></figure>
+    </div>
+    <div class="ptext">
+      <div class="kicker" data-rise><b>05</b>Software · Web app</div>
+      <h2 class="serif" data-mask>Lab Tracker</h2>
+      <p data-rise>Lab Tracker replaces a paper logbook and sticky notes with one website where a lab technician and teachers can see what chemicals are in stock, where they are stored and when they expire. It also keeps track of who has borrowed which equipment and what has been broken. I designed and built it for a real lab technician, who tried it out and gave feedback along the way.</p>
+      <p data-rise>The dashboard shows what needs attention today: expired chemicals, ones expiring soon, unsafe storage and overdue loans. An expiry timeline with 3-month, 6-month and 1-year views helps reorder stock before it runs out, and a safety check flags chemicals that react dangerously and are stored in the same cabinet. Technicians and teachers log in with their own roles, and the interface has light, dark and auto themes.</p>
+      <div data-rise><ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>JavaScript</li><li>Bootstrap 5</li><li>pytest</li></ul></div>
+    </div>
+    <div class="pwide">
+      <div class="stats" data-stagger>
+        <div><b class="serif">370</b><span>automated tests with pytest</span></div>
+        <div><b class="serif">2 roles</b><span>technician (admin) and teacher logins per department</span></div>
+        <div><b class="serif">3 themes</b><span>light, dark and auto</span></div>
+      </div>
+    </div>
+  </article>
+
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" stroke="#3d63c9" d="M0 18C320 2 620 4 900 22s380 28 540 18"/>
+    <path pathLength="1" stroke="rgba(255,255,255,.12)" d="M0 34C300 22 640 22 920 38s360 20 520 12"/>
+  </svg>
+  <article class="proj flip" id="p6">
+    <div class="pmedia" data-rise>
+      <figure class="shot"><img src="assets/img/p6-wind-turbines.jpg" alt="A GES-200 wind energy trainer with a vertical axis turbine under a clear cover, a blower, a measuring module and a laptop with the results" width="1600" height="1200" loading="lazy"><figcaption class="mono">The wind energy trainer, blower and my results</figcaption></figure>
+    </div>
+    <div class="ptext">
+      <div class="kicker" data-rise><b>06</b>Physics · Experiment and simulation</div>
+      <h2 class="serif" data-mask>3-blade vs 4-blade wind turbines</h2>
+      <p data-rise>I compared 3-blade and 4-blade drag-type vertical axis wind turbines to find which one turns wind into more electrical power. Using a GES-200 Wind Energy Trainer and a blower, I ran 3 trials at each of 7 wind speeds from 5.8 to 13.8 m/s, measured voltage and current, and worked out the power with full uncertainty propagation.</p>
+      <p data-rise>I also wrote a simulation based on the wind power equation, P = ½ρAv³, to check the results. Both agreed: the 3-blade rotor won at every speed, especially the fastest ones, because it has less drag and less turbulence between blades. Its power followed the expected cube law closely (P ∝ v<sup>2.99</sup>), while the 4-blade rotor fell further behind as the wind got faster.</p>
+      <div data-rise><ul class="tags"><li>Experimental physics</li><li>Simulation</li><li>Data analysis</li><li>Uncertainty propagation</li><li>Renewable energy</li></ul></div>
+    </div>
+    <div class="pwide">
+      <div class="stats" data-stagger>
+        <div><b class="serif">29.07 W</b><span>3-blade peak average at 13.8 m/s</span></div>
+        <div><b class="serif">21.40 W</b><span>4-blade peak average at 13.8 m/s</span></div>
+        <div><b class="serif">~36%</b><span>more peak power from the 3-blade rotor</span></div>
+      </div>
+      <p class="prob" data-rise>Limits: I could only test wind speeds from 5.8 to 13.8 m/s, and only one drag-type rotor shape.</p>
     </div>
   </article>
 </div>
