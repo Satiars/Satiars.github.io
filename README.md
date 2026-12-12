@@ -40,7 +40,7 @@ I designed it in Figma first: dark ink-blue wave layers in the background, my na
 | 05 | Lab Tracker | Flask web app for a school science lab |
 | 06 | 3-blade vs 4-blade wind turbines | Physics experiment and simulation |
 
-## 🤖 Robot mode (the gamified About page)
+## Robot mode (the gamified About page)
 
 Robot mode turns my About page into a small game based on our line follower from Project 3. You drive a LEGO EV3 along a strip of tape, and every coloured checkpoint it reads opens a chapter of my story. The run ends at ADA University.
 
