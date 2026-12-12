@@ -24,9 +24,6 @@
 .lede{font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:rgba(242,238,232,.86);max-width:600px;margin:32px 0 48px}
 .portrait{position:relative;margin:0;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.1);background:var(--card)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* colour shows through where a wave edge passes over the grey photo */
-.portrait .col{-webkit-mask-image:url(../assets/img/wave-band.svg);mask-image:url(../assets/img/wave-band.svg);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation:sweep 11s var(--ease) 3s infinite}
-@keyframes sweep{0%{-webkit-mask-position:0 0;mask-position:0 0}55%,100%{-webkit-mask-position:0 100%;mask-position:0 100%}}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:clamp(64px,8vw,110px);padding-top:clamp(48px,6vw,70px);border-top:1px solid var(--ln)}
 .facts b{display:block;font-size:clamp(40px,4.6vw,72px);margin-bottom:10px}
 .facts span{display:block;color:var(--m);font-size:15px;max-width:250px}
@@ -84,4 +81,4 @@
  .track{flex-direction:column;width:auto;overflow:visible;padding-bottom:0}
  .card{width:100%}
 }
-@media (prefers-reduced-motion:reduce){.portrait .col{animation:none;-webkit-mask-position:0 50%;mask-position:0 50%}.cue i{animation:none}}
+@media (prefers-reduced-motion:reduce){.cue i{animation:none}}

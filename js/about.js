@@ -5,6 +5,7 @@ import { scrollToElement, lenis } from './common.js';
 import { startWaves, setWaveScroll } from './layers.js';
 import { CHAPTERS } from './data/chapters.js';
 import { setRobotRunning } from './robot.js';
+import { initSweep } from './sweep.js';
 
 const lede = $('#about-lede');
 const LEDE = {
@@ -41,7 +42,11 @@ function updateWaves() { setWaveScroll(scrollY / Math.max(1, head.offsetHeight))
 
 addEventListener('scroll', () => { updateRail(); updateWaves(); }, { passive: true });
 addEventListener('resize', updateRail);
-(window.siteReady ?? Promise.resolve()).then(() => startWaves(prefersReducedMotion ? 0 : 150));
+(window.siteReady ?? Promise.resolve()).then(() => {
+  startWaves(prefersReducedMotion ? 0 : 150);
+  // the photo starts grey; the colour sweeps over it once the page has loaded
+  initSweep($('.about-photo'), { delay: 700 });
+});
 
 /* ---------- Read mode / Robot mode ---------- */
 function setMode(mode) {

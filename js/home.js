@@ -4,6 +4,7 @@ import { $, DPR, prefersReducedMotion, fitCanvas, onFrame } from './utils.js';
 import { hasGsap } from './common.js';
 import { startWaves, setWaveScroll } from './layers.js';
 import { drawRobot } from './robot-sprite.js';
+import { initSweep } from './sweep.js';
 import { CHAPTERS } from './data/chapters.js';
 
 const root = document.documentElement;
@@ -94,6 +95,9 @@ function heroFrame() {
 addEventListener('resize', () => { target = null; });
 (document.fonts?.ready ?? Promise.resolve()).then(() => { target = null; });
 onFrame(heroFrame);
+
+// portrait: grey at first; the colour sweeps over it 3 s after it scrolls into view
+initSweep($('.portrait'), { delay: 3000, waitForView: true });
 
 /* ---------- Project strip ----------
    On desktop the section pins and the cards slide sideways as you scroll. */

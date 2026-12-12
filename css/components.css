@@ -35,6 +35,15 @@ main,footer{position:relative;z-index:1}
 .js [data-mask] .ln>span{display:block;transform:translateY(105%);transition:transform .7s var(--ease);transition-delay:var(--d,0ms)}
 .js [data-mask].in .ln>span{transform:none}
 
+/* portrait colour sweep (js/sweep.js): colour shows through where a wave edge
+   passes over the grey photo. .play runs one pass */
+.sweep{position:relative}
+.sweep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sweep .col{-webkit-mask-image:url(../assets/img/wave-band.svg);mask-image:url(../assets/img/wave-band.svg);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}
+.sweep.play .col{animation:sweep 6s var(--ease)}
+@keyframes sweep{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+@media (prefers-reduced-motion:reduce){.sweep .col{-webkit-mask-position:0 50%;mask-position:0 50%}}
+
 /* wave divider: a thin wave line that draws left to right */
 .divider{display:block;width:100%;height:60px;overflow:visible}
 .divider path{fill:none;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease)}
