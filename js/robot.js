@@ -4,12 +4,13 @@ import { drawRobot } from './robot-sprite.js';
 import { CHAPTERS } from './data/chapters.js';
 
 const START = 320;
-const CHECKPOINTS = [900, 2050, 3200, 4400, 5550, 6700];
-const GAP = { from: 3720, to: 3880 }; // missing tape, like on our real track
-const FINISH = 7150;
+const CHECKPOINTS = [900, 1950, 3000, 4050, 5100, 6150, 7200];
+const GAP = { from: 3440, to: 3600 }; // missing tape, like on our real track
+const FINISH = 7650;
 const SENSOR = 55;                    // the colour sensor sits ahead of the centre
 const SPEED = 520, GAP_SPEED = 140;   // pixels per second
-const COLOUR = { floor: '#151515', tape: '#ECE7DF', paper: '#F2EEE8', muted: '#A8A39C', mark: '#550000' };
+const COLOUR = { floor: '#070b16', grid: 'rgba(111,143,224,.07)', tape: '#ECE7DF', paper: '#F2EEE8', muted: '#A8A39C', blue: '#1b3a8a' };
+const WAVE = { period: 520, amp: 0.15 };  // the tape curves gently, like the design
 const MONO = '"Geist Mono",monospace';
 
 const canvas = $('#robot-canvas');
@@ -25,18 +26,17 @@ let time = 0;
 let running = false;
 
 /* ---------- Interface ---------- */
-$('#progress-boxes').innerHTML = CHAPTERS.map(() => '<i></i>').join('');
 
 function updateProgress() {
-  $('#progress-count').textContent = `${seen.size} / ${CHAPTERS.length}`;
-  $$('#progress-boxes i').forEach((box, i) => box.classList.toggle('on', seen.has(i)));
+  $('#progress-count').textContent = `${seen.size} of ${CHAPTERS.length} checkpoints`;
+  $('#progress-bar').style.width = `${(seen.size / CHAPTERS.length) * 100}%`;
 }
 
 function showChapter(i) {
   const ch = CHAPTERS[i];
   card.innerHTML = `
-    <span class="mono"><em>${i + 1}</em>Checkpoint ${i + 1} of ${CHAPTERS.length} · ${ch.when}</span>
-    <h3>${ch.title}</h3>
+    <span class="mono" style="color:${ch.colour}">${String(i + 1).padStart(2, '0')} · ${ch.when}</span>
+    <h3 class="serif">${ch.title}</h3>
     <p>${ch.text}</p>`;
   card.scrollTop = 0;
   card.classList.add('on');
@@ -54,11 +54,11 @@ function reset() {
 }
 
 function updateHud(checkpoint, inGap) {
-  $('#hud-speed').textContent = `${(Math.abs(robot.speed) / 1000).toFixed(2)} M/S`;
-  $('#hud-distance').textContent = `${((robot.x - START) / 1000).toFixed(1)} M`;
-  $('#hud-gyro').textContent = `${Math.round(robot.heading) || 0}°`;
-  $('#hud-color').textContent = checkpoint >= 0 ? `CP ${checkpoint + 1}` : inGap ? 'NONE' : 'TAPE';
-  $('#hud-chip').style.background = checkpoint >= 0 ? COLOUR.mark : inGap ? 'transparent' : COLOUR.tape;
+  $('#hud-speed').textContent = `${(Math.abs(robot.speed) / 1000).toFixed(2)} m/s`;
+  $('#hud-distance').textContent = `${((robot.x - START) / 1000).toFixed(1)} m`;
+  $('#hud-gyro').textContent = `${Math.round(robot.heading - slope(robot.x)) || 0}°`;
+  $('#hud-color').textContent = checkpoint >= 0 ? CHAPTERS[checkpoint].colourName : inGap ? 'None' : 'White';
+  $('#hud-chip').style.background = checkpoint >= 0 ? CHAPTERS[checkpoint].colour : inGap ? 'transparent' : COLOUR.tape;
   $('#lost').classList.toggle('on', inGap);
 }
 
@@ -108,10 +108,15 @@ function label(text, x, y, { font = `500 11px ${MONO}`, fill = COLOUR.paper, ali
   c.fillText(text, x, y);
 }
 
+// the tape's height on screen at world position x, and its slope in degrees
+let tapeY = () => 0;
+let tapeAmp = 100;
+const slope = (x) => Math.atan(tapeAmp / WAVE.period * Math.cos(x / WAVE.period)) * 180 / Math.PI;
+
 function drawFloor(W, H, camera) {
   c.fillStyle = COLOUR.floor;
   c.fillRect(0, 0, W, H);
-  c.strokeStyle = 'rgba(242,238,232,.045)';
+  c.strokeStyle = COLOUR.grid;
   c.lineWidth = 1;
   c.beginPath();
   for (let x = -(camera % 72); x < W; x += 72) { c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, H); }
@@ -119,28 +124,47 @@ function drawFloor(W, H, camera) {
   c.stroke();
 }
 
-function drawTape(toScreen, y) {
-  c.fillStyle = COLOUR.tape;
-  c.fillRect(toScreen(0), y - 12, GAP.from, 24);
-  c.fillRect(toScreen(GAP.to), y - 12, FINISH + 40 - GAP.to, 24);
-  c.setLineDash([6, 5]);
-  c.strokeStyle = COLOUR.muted;
-  c.strokeRect(toScreen(GAP.from) + 0.5, y - 12.5, GAP.to - GAP.from, 25);
-  c.setLineDash([]);
-  label('GAP IN THE TAPE', toScreen((GAP.from + GAP.to) / 2), y + 26, { fill: COLOUR.muted });
+function tapePath(from, to, toScreen) {
+  c.beginPath();
+  for (let x = from; x <= to; x += 8) {
+    if (x === from) c.moveTo(toScreen(x), tapeY(x)); else c.lineTo(toScreen(x), tapeY(x));
+  }
+  c.lineTo(toScreen(to), tapeY(to));
 }
 
-function drawCheckpoints(toScreen, y, W) {
+function drawTape(toScreen, W, camera) {
+  const left = Math.max(0, camera - 40), right = Math.min(FINISH + 40, camera + W + 40);
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.lineWidth = 24;
+  c.strokeStyle = COLOUR.tape;
+  if (left < GAP.from) { tapePath(left, Math.min(GAP.from, right), toScreen); c.stroke(); }
+  if (right > GAP.to) { tapePath(Math.max(GAP.to, left), right, toScreen); c.stroke(); }
+  c.lineCap = 'butt';
+  if (right > GAP.from && left < GAP.to) {
+    c.setLineDash([6, 6]);
+    c.lineWidth = 1;
+    c.strokeStyle = COLOUR.muted;
+    tapePath(GAP.from + 14, GAP.to - 14, toScreen);
+    c.stroke();
+    c.setLineDash([]);
+    const mid = (GAP.from + GAP.to) / 2;
+    label('GAP IN THE TAPE', toScreen(mid), tapeY(mid) + 26, { fill: COLOUR.muted });
+  }
+}
+
+function drawCheckpoints(toScreen, W) {
   CHECKPOINTS.forEach((cx, i) => {
-    const x = toScreen(cx);
+    const x = toScreen(cx), y = tapeY(cx);
     if (x < -80 || x > W + 80) return;
-    c.fillStyle = COLOUR.mark;
-    c.fillRect(x - 22, y - 22, 44, 44);
-    c.strokeStyle = seen.has(i) ? COLOUR.paper : 'rgba(242,238,232,.25)';
-    c.strokeRect(x - 22.5, y - 22.5, 45, 45);
-    label(i + 1, x, y + 1, { font: `500 17px ${MONO}`, base: 'middle' });
-    label(CHAPTERS[i].label.toUpperCase(), x, y + 34);
-    if (seen.has(i)) label('READ', x, y + 52, { fill: COLOUR.muted });
+    c.fillStyle = COLOUR.blue;
+    c.beginPath(); c.arc(x, y, 17, 0, 7); c.fill();
+    c.lineWidth = seen.has(i) ? 3 : 2;
+    c.strokeStyle = seen.has(i) ? CHAPTERS[i].colour : 'rgba(242,238,232,.35)';
+    c.beginPath(); c.arc(x, y, 17, 0, 7); c.stroke();
+    label(i + 1, x, y + 1, { font: `500 15px ${MONO}`, base: 'middle' });
+    label(CHAPTERS[i].label.toUpperCase(), x, y + 40);
+    if (seen.has(i)) label('READ', x, y + 57, { fill: COLOUR.muted });
   });
 }
 
@@ -149,14 +173,18 @@ function drawFinishLine(x, y) {
     c.fillStyle = (i + j) % 2 ? '#0A0A0A' : COLOUR.paper;
     c.fillRect(x + i * 8, y - 16 + j * 8, 8, 8);
   }
-  label('ADA', x + 42, y - 10, { font: '800 22px "Big Shoulders Display",sans-serif', align: 'left' });
+  label('ADA', x + 42, y - 14, { font: 'italic 400 26px "DM Serif Display",serif', align: 'left' });
 }
 
-function drawSpeedLines(x, y) {
+function drawSpeedLines(x, y, angle) {
   const amount = Math.min(1, Math.abs(robot.speed) / 400);
   if (amount < 0.1) return;
   const sign = Math.sign(robot.speed);
-  c.strokeStyle = `rgba(242,238,232,${0.4 * amount})`;
+  c.save();
+  c.translate(x, y);
+  c.rotate(angle);
+  x = 0; y = 0;
+  c.strokeStyle = `rgba(111,143,224,${0.5 * amount})`;
   c.lineWidth = 2;
   [[-22, 80], [0, 60], [22, 44]].forEach(([dy, length], i) => {
     const from = x - sign * (70 + i * 16);
@@ -165,37 +193,42 @@ function drawSpeedLines(x, y) {
     c.lineTo(from - sign * length * amount, y + dy);
     c.stroke();
   });
+  c.restore();
 }
 
 function draw({ checkpoint, inGap }) {
   const { width: W, height: H } = fitCanvas(canvas);
   if (!W) return;
   const phone = W <= 760;
-  const y = H * (phone ? 0.36 : 0.74);
-  const camera = Math.max(0, robot.x - W * (phone ? 0.3 : 0.42));
+  const base = H * (phone ? 0.34 : 0.5);
+  tapeAmp = Math.min(H * WAVE.amp, phone ? 50 : 140);
+  tapeY = (x) => base - tapeAmp * Math.sin(x / WAVE.period);
+  const camera = Math.max(0, robot.x - W * (phone ? 0.3 : 0.38));
   const toScreen = (x) => x - camera;
+  const y = tapeY(robot.x);
+  const angle = (robot.heading - slope(robot.x)) * Math.PI / 180;
 
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
   drawFloor(W, H, camera);
-  drawTape(toScreen, y);
+  drawTape(toScreen, W, camera);
   if (robot.x < START + 200) {
     label(hasFinePointer ? 'HOLD → OR D TO DRIVE' : 'HOLD › TO DRIVE', toScreen(START), y + 60, { font: `500 13px ${MONO}` });
   }
   if (checkpoint >= 0) {
-    const x = toScreen(robot.x + SENSOR);
-    const glow = c.createRadialGradient(x, y, 0, x, y, 80);
-    glow.addColorStop(0, 'rgba(170,20,20,.55)');
-    glow.addColorStop(1, 'rgba(170,20,20,0)');
+    const x = toScreen(CHECKPOINTS[checkpoint]), cy = tapeY(CHECKPOINTS[checkpoint]);
+    const glow = c.createRadialGradient(x, cy, 0, x, cy, 90);
+    glow.addColorStop(0, 'rgba(61,99,201,.55)');
+    glow.addColorStop(1, 'rgba(61,99,201,0)');
     c.fillStyle = glow;
-    c.fillRect(x - 80, y - 80, 160, 160);
+    c.fillRect(x - 90, cy - 90, 180, 180);
   }
-  drawCheckpoints(toScreen, y, W);
-  drawFinishLine(toScreen(FINISH), y);
-  drawSpeedLines(toScreen(robot.x), y);
+  drawCheckpoints(toScreen, W);
+  drawFinishLine(toScreen(FINISH), tapeY(FINISH));
+  drawSpeedLines(toScreen(robot.x), y, angle);
   drawRobot(c, {
-    x: toScreen(robot.x), y, scale: phone ? 0.85 : 1,
-    angle: robot.heading * Math.PI / 180, treads: robot.treads,
-    sensor: checkpoint >= 0 ? '#ff3b30' : inGap ? '#555' : COLOUR.paper,
+    x: toScreen(robot.x), y, scale: phone ? 0.8 : 1,
+    angle, treads: robot.treads,
+    sensor: checkpoint >= 0 ? CHAPTERS[checkpoint].colour : inGap ? '#555' : COLOUR.paper,
   });
 }
 
