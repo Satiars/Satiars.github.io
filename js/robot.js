@@ -1,5 +1,5 @@
 // Robot mode: drive an EV3 along the tape. Every checkpoint opens a chapter.
-import { $, $$, DPR, hasFinePointer, fitCanvas, onFrame } from './utils.js';
+import { $, $$, DPR, hasFinePointer, fitCanvas, onFrame, prefersReducedMotion } from './utils.js';
 import { drawRobot } from './robot-sprite.js';
 import { CHAPTERS } from './data/chapters.js';
 
@@ -7,6 +7,7 @@ const START = 320;
 const CHECKPOINTS = [900, 1950, 3000, 4050, 5100, 6150, 7200];
 const GAP = { from: 3440, to: 3600 }; // missing tape, like on our real track
 const FINISH = 7650;
+const TAPE_END = FINISH + 40;         // the tape stops just past the finish line
 const SENSOR = 55;                    // the colour sensor sits ahead of the centre
 const SPEED = 520, GAP_SPEED = 140;   // pixels per second
 const COLOUR = { floor: '#070b16', grid: 'rgba(111,143,224,.07)', tape: '#ECE7DF', paper: '#F2EEE8', muted: '#A8A39C', blue: '#1b3a8a' };
@@ -22,6 +23,9 @@ const input = { back: false, forward: false };
 let seen = new Set();
 let openChapter = -1;
 let finished = false;
+// the end of the run plays out on its own, like our real robot:
+// drive over the line, lose the tape, scan left and right for it, then give up and stop
+let ending = null;                  // null, or { stage: 'drive' | 'scan' | 'stop', t }
 let time = 0;
 let running = false;
 
@@ -47,6 +51,7 @@ function reset() {
   seen = new Set();
   openChapter = -1;
   finished = false;
+  ending = null;
   finishCard.classList.remove('on');
   finishCard.inert = true;
   card.classList.remove('on');
@@ -59,24 +64,28 @@ function updateHud(checkpoint, inGap) {
   $('#hud-gyro').textContent = `${Math.round(robot.heading - slope(robot.x)) || 0}°`;
   $('#hud-color').textContent = checkpoint >= 0 ? CHAPTERS[checkpoint].colourName : inGap ? 'None' : 'White';
   $('#hud-chip').style.background = checkpoint >= 0 ? CHAPTERS[checkpoint].colour : inGap ? 'transparent' : COLOUR.tape;
-  $('#lost').classList.toggle('on', inGap);
+  $('#lost').classList.toggle('on', inGap && !finished);
 }
 
 /* ---------- Simulation ---------- */
 function update(dt) {
   time += dt;
   const sensor = robot.x + SENSOR;
-  const inGap = sensor > GAP.from && sensor < GAP.to;
-  const direction = finished ? 0 : Number(input.forward) - Number(input.back);
-  const target = direction * (inGap ? GAP_SPEED : SPEED);
+  const offTape = sensor > TAPE_END;
+  const inGap = (sensor > GAP.from && sensor < GAP.to) || offTape;
 
-  robot.speed += (target - robot.speed) * Math.min(1, dt * (direction ? 3 : 5));
-  robot.x = Math.max(START, Math.min(FINISH - 80, robot.x + robot.speed * dt));
+  if (ending) {
+    endRun(dt);
+  } else {
+    const direction = finished ? 0 : Number(input.forward) - Number(input.back);
+    const target = direction * (inGap ? GAP_SPEED : SPEED);
+    robot.speed += (target - robot.speed) * Math.min(1, dt * (direction ? 3 : 5));
+    robot.x = Math.max(START, Math.min(FINISH - 80, robot.x + robot.speed * dt));
+    // over the gap the robot swings side to side, the way ours looked for the line
+    const sweep = inGap && Math.abs(robot.speed) > 5 ? Math.sin(time * 7) * 16 : 0;
+    robot.heading += (sweep - robot.heading) * Math.min(1, dt * 8);
+  }
   robot.treads += robot.speed * dt * 0.5;
-
-  // over the gap the robot swings side to side, the way ours looked for the line
-  const sweep = inGap && Math.abs(robot.speed) > 5 ? Math.sin(time * 7) * 16 : 0;
-  robot.heading += (sweep - robot.heading) * Math.min(1, dt * 8);
 
   const checkpoint = CHECKPOINTS.findIndex((x) => Math.abs(robot.x + SENSOR - x) < 24);
   if (checkpoint >= 0 && checkpoint !== openChapter) {
@@ -89,14 +98,41 @@ function update(dt) {
     card.classList.remove('on');
     openChapter = -1;
   }
-  if (!finished && robot.x >= FINISH - 82 && seen.size === CHAPTERS.length) {
-    finished = true;
+  if (!finished && !ending && robot.x >= FINISH - 82 && seen.size === CHAPTERS.length) {
+    ending = { stage: 'drive', t: 0 };
     card.classList.remove('on');
-    finishCard.classList.add('on');
-    finishCard.inert = false;
   }
   updateHud(checkpoint, inGap);
   return { checkpoint, inGap };
+}
+
+const SCAN_TIME = 2.6;  // seconds spent sweeping for the lost line
+
+function endRun(dt) {
+  ending.t += dt;
+  if (ending.stage === 'drive') {
+    // roll over the finish line at a steady pace until the sensor runs off the tape
+    robot.speed += (GAP_SPEED * 1.6 - robot.speed) * Math.min(1, dt * 4);
+    robot.x += robot.speed * dt;
+    robot.heading += (0 - robot.heading) * Math.min(1, dt * 8);
+    if (robot.x + SENSOR > TAPE_END + 18) ending = { stage: prefersReducedMotion ? 'stop' : 'scan', t: 0 };
+  } else if (ending.stage === 'scan') {
+    // stopped, turning on the spot: wider and wider sweeps, looking for black
+    robot.speed += (0 - robot.speed) * Math.min(1, dt * 10);
+    robot.x += robot.speed * dt;
+    const reach = Math.min(1, ending.t / 1.2) * 34;
+    robot.heading = Math.sin(ending.t * 4.2) * reach;
+    if (ending.t > SCAN_TIME) ending = { stage: 'stop', t: 0 };
+  } else {
+    // nothing found: straighten up and stop
+    robot.speed = 0;
+    robot.heading += (0 - robot.heading) * Math.min(1, dt * 6);
+    if (ending.t > (prefersReducedMotion ? 0 : 0.6) && !finished) {
+      finished = true;
+      finishCard.classList.add('on');
+      finishCard.inert = false;
+    }
+  }
 }
 
 /* ---------- Drawing ---------- */
@@ -133,7 +169,7 @@ function tapePath(from, to, toScreen) {
 }
 
 function drawTape(toScreen, W, camera) {
-  const left = Math.max(0, camera - 40), right = Math.min(FINISH + 40, camera + W + 40);
+  const left = Math.max(0, camera - 40), right = Math.min(TAPE_END, camera + W + 40);
   c.lineCap = 'round';
   c.lineJoin = 'round';
   c.lineWidth = 24;

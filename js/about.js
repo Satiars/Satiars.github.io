@@ -54,16 +54,19 @@ function setMode(mode) {
   setRobotRunning(robot);
   lenis?.resize();
   updateRail();
-  if (robot) scrollToElement($('#stage'), 0);
 }
 
 $$('[data-mode]').forEach((button) => button.addEventListener('click', () => {
   setMode(button.dataset.mode);
-  if (button.closest('.readl')) scrollToElement($('#read-mode'));
+  if (button.closest('.readl, .fin')) scrollToElement($('#read-mode'));
+  else if (button.dataset.mode === 'robot') scrollToElement($('#stage'), 0);
 }));
 
-// about.html#robot always opens the game; otherwise use the last choice
-const saved = store.get('aboutMode') === 'robot' ? 'robot' : 'read';
-setMode(location.hash === '#robot' ? 'robot' : saved);
-addEventListener('hashchange', () => { if (location.hash === '#robot') setMode('robot'); });
+// the page always opens on the game; about.html#read opens Read mode
+setMode(location.hash === '#read' ? 'read' : 'robot');
+if (location.hash === '#robot') scrollToElement($('#stage'), 0);
+addEventListener('hashchange', () => {
+  if (location.hash === '#robot') { setMode('robot'); scrollToElement($('#stage'), 0); }
+  if (location.hash === '#read') setMode('read');
+});
 updateWaves();
