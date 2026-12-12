@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Satiar Seifi</title>
-<meta name="description" content="Three SITE 1101 team projects: transistor logic gates, an Hour of AI lesson and an EV3 line follower.">
+<meta name="description" content="Three team projects from SITE 1101 at ADA University (logic gates, Hour of AI and an EV3 line follower) and a summer internship at Saya Group.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/projects.css">
@@ -17,101 +17,165 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script type="module" src="js/common.js"></script>
+<script type="module" src="js/projects.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="cur" aria-hidden="true"><span>View</span></div>
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 1440 82" preserveAspectRatio="none"><path fill="#0d2058" d="M0 50C300 10 620 8 900 36s380 40 540 20V82H0z"/></svg><div></div></div>
 
 <header class="nav">
-  <a class="logo" href="index.html" aria-label="Satiar Seifi, home"><i></i><span class="logo-t" data-roll>SATIAR SEIFI</span></a>
-  <nav class="links" aria-label="Main">
-    <a href="index.html"><span data-roll>HOME</span></a>
-    <a href="about.html"><span data-roll>ABOUT</span></a>
-    <a href="projects.html" class="on" aria-current="page"><span data-roll>PROJECTS</span></a>
-    <a class="gh" href="https://github.com/Satiars/Satiars.github.io" aria-label="Source code on GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a class="brand" id="brand" href="index.html" aria-label="Satiar Seifi, home">Satiar</a>
+  <nav class="pill" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html" class="on" aria-current="page">Projects</a>
+    <a href="https://github.com/Satiars/Satiars.github.io" aria-label="Source code on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="gh-t">GitHub</span></a>
   </nav>
 </header>
 
 <main id="main">
-<div class="band phead">
-    <h1 class="disp wipe" data-wipe>Projects</h1>
-    <p>Three team projects from SITE 1101, Principles of Information Systems, at ADA University in fall 2026. I was team leader on all three.</p>
-    <div class="pidx">
-      <a href="#p1"><span class="mono">Project 1</span><b>Logic gates from transistors</b></a>
-      <a href="#p2"><span class="mono">Project 2</span><b>Hour of AI at School No. 29</b></a>
-      <a href="#p3"><span class="mono">Project 3</span><b>EV3 line follower</b></a>
+<section class="phead" id="top">
+  <div class="phead-in solo">
+    <div>
+      <h1 class="serif title" data-mask>Projects</h1>
+      <p class="lede" data-rise>Three team projects from SITE 1101, Principles of Information Systems, at ADA University in fall 2026, where I was team leader on all three. Before that, a summer internship building control panels for electrical substations.</p>
+      <nav class="jump mono" aria-label="Projects on this page" data-rise>
+        <a href="#p1"><b>01</b> Logic gates</a>
+        <a href="#p2"><b>02</b> Hour of AI</a>
+        <a href="#p3"><b>03</b> EV3 line follower</a>
+        <a href="#p4"><b>04</b> Saya Group internship</a>
+      </nav>
     </div>
   </div>
-  <div class="band">
-    <article class="proj" id="p1">
-      <figure class="lead"><img src="assets/img/p1-breadboard.jpg" alt="Our breadboard with the transistor gates wired up and the output LED lit" width="1600" height="798"></figure>
-      <div class="gallery">
-        <figure><img src="assets/img/project-1-logic-gates.svg" alt="Circuit diagram of the NOT, AND and OR gates" width="1600" height="900" loading="lazy"><figcaption class="mono">The three gates as circuits: NOT, AND and OR</figcaption></figure>
+</section>
+
+<div class="plist">
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" stroke="#3d63c9" d="M0 18C320 2 620 4 900 22s380 28 540 18"/>
+    <path pathLength="1" stroke="rgba(255,255,255,.12)" d="M0 34C300 22 640 22 920 38s360 20 520 12"/>
+  </svg>
+  <article class="proj" id="p1">
+    <div class="pmedia" data-rise>
+      <figure class="shot"><img src="assets/img/p1-breadboard.jpg" alt="Our breadboard with the transistor gates wired up and the output LED lit" width="1600" height="798"></figure>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vOdbpaUXt1M" title="Project 1 video: logic gates from transistors" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figure class="shot small"><img src="assets/img/project-1-logic-gates.svg" alt="Circuit diagram of the NOT, AND and OR gates" width="1600" height="900" loading="lazy"><figcaption class="mono">The three gates as circuits: NOT, AND and OR</figcaption></figure>
+    </div>
+    <div class="ptext">
+      <div class="kicker" data-rise><b>01</b>Hardware</div>
+      <h2 class="serif" data-mask>Logic gates from transistors</h2>
+      <p data-rise>We had three one-hour lab visits to build working logic gates from a breadboard, NPN transistors, resistors, LEDs and two push buttons. We started with a NOT gate, then built AND and OR.</p>
+      <p data-rise>We got full marks and every bonus point. For the XOR gate we teamed up with another group.</p>
+      <div data-rise><ul class="tags"><li>Breadboard</li><li>PN2222 transistors</li><li>Team leader</li></ul></div>
+      <a class="btn solid" href="https://www.youtube.com/watch?v=vOdbpaUXt1M" data-rise>Watch the video <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><path d="M0 0l9 5-9 5z"/></svg></a>
+    </div>
+  </article>
+
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" stroke="#3d63c9" d="M0 18C320 2 620 4 900 22s380 28 540 18"/>
+    <path pathLength="1" stroke="rgba(255,255,255,.12)" d="M0 34C300 22 640 22 920 38s360 20 520 12"/>
+  </svg>
+  <article class="proj flip" id="p2">
+    <div class="pmedia" data-rise>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/oT9SDhfhUbk" title="Project 2 recap video: Hour of AI at School No. 29" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="thumbs">
+        <figure class="shot"><img src="assets/img/p2-classroom.jpg" alt="Students coding their bugs on laptops while our team presents at the front" width="1600" height="903" loading="lazy"><figcaption class="mono">Coding bugs in Bug Arena</figcaption></figure>
+        <figure class="shot"><img src="assets/img/p2-certificates.jpg" alt="The class holding up their Hour of AI certificates with our team" width="1442" height="1072" loading="lazy"><figcaption class="mono">Every student got a certificate</figcaption></figure>
       </div>
-      <div class="proj-head"><span class="mono">Project 1 · Hardware · 3 lab visits</span><h2 class="disp wipe" data-wipe>Logic gates from transistors</h2></div>
-      <div class="pcols">
-        <div><p>We had three one-hour lab visits to build working logic gates from a breadboard, NPN transistors, resistors, LEDs and two push buttons. We started with a NOT gate, then built AND and OR.</p><p>We got full marks and every bonus point. For the XOR gate we teamed up with another group.</p></div>
-        <div><div class="tags"><span>Breadboard</span><span>PN2222 transistors</span><span>Team leader</span></div>
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vOdbpaUXt1M" title="Project 1 video: logic gates from transistors" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <a class="btn line" href="https://www.youtube.com/watch?v=vOdbpaUXt1M"><span data-roll>Watch on YouTube</span></a>
-        </div>
+    </div>
+    <div class="ptext">
+      <div class="kicker" data-rise><b>02</b>Teaching</div>
+      <h2 class="serif" data-mask>Hour of AI at School No. 29</h2>
+      <p data-rise>Our team of four (Burla, Uğur, Esma and me) ran an Hour of AI session at General Mahammad Asadov School No. 29 in Khatai, Baku. The kids used MakeCode Arcade's Bug Arena, where you code a bug that paints the screen and competes against AI bugs.</p>
+      <p data-rise>We taught from the official Bug Arena slides in Azerbaijani and added a few of our own about ADA University and SITE. Every child went home with a certificate, and we cut the footage into a recap video.</p>
+      <div data-rise><ul class="tags"><li>MakeCode Arcade</li><li>Teaching</li><li>Team leader</li></ul></div>
+      <a class="btn solid" href="https://www.youtube.com/watch?v=oT9SDhfhUbk" data-rise>Watch the recap <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><path d="M0 0l9 5-9 5z"/></svg></a>
+    </div>
+  </article>
+
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" stroke="#3d63c9" d="M0 18C320 2 620 4 900 22s380 28 540 18"/>
+    <path pathLength="1" stroke="rgba(255,255,255,.12)" d="M0 34C300 22 640 22 920 38s360 20 520 12"/>
+  </svg>
+  <article class="proj" id="p3">
+    <div class="pmedia" data-rise>
+      <figure class="shot"><img src="assets/img/p3-simulator.jpg" alt="Simulator runs of one program on both tracks, starting from either end" width="1600" height="588" loading="lazy"><figcaption class="mono">One program, both tracks, in the simulator</figcaption></figure>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/hSQahQ8GUxs" title="Project 3 video: EV3 line follower" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </div>
+    <div class="ptext">
+      <div class="kicker" data-rise><b>03</b>Robotics</div>
+      <h2 class="serif" data-mask>EV3 line follower</h2>
+      <p data-rise>Team 55 had to program a LEGO Mindstorms EV3 to follow black tape on two tracks: a simple rectangle and a complex route with a shortcut, a filled black box and stray lines to ignore. One program had to handle both, with no calibration runs.</p>
+      <p data-rise>Our robot follows the left edge of the tape with a PD controller and uses the gyro as a compass to work out which end it started from. When it loses the line, it sweeps side to side until it finds it. I built a simulator to test the code before we touched the robot, and on the real track it worked from both ends on the first try.</p>
+      <div data-rise><ul class="tags"><li>MakeCode JavaScript</li><li>PD control</li><li>Simulator</li><li>Team leader</li></ul></div>
+      <div class="row" data-rise>
+        <a class="btn solid" href="https://www.youtube.com/watch?v=hSQahQ8GUxs">Watch the video <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><path d="M0 0l9 5-9 5z"/></svg></a>
+        <a class="btn glass" href="about.html#robot">Drive it on my About page</a>
       </div>
-    </article>
-    <article class="proj" id="p2">
-      <figure class="lead"><img src="assets/img/p2-classroom.jpg" alt="Students coding their bugs on laptops while our team presents at the front" width="1600" height="903" loading="lazy"></figure>
-      <div class="gallery">
-        <figure><img src="assets/img/p2-certificates.jpg" alt="The class holding up their Hour of AI certificates with our team" width="1442" height="1072" loading="lazy"><figcaption class="mono">Every student went home with a certificate</figcaption></figure>
+    </div>
+    <div class="pwide">
+      <div class="stats" data-stagger>
+        <div><b class="serif" data-count="2547/2550">2,547 / 2,550</b><span>complex-track runs passed in the simulator</span></div>
+        <div><b class="serif" data-count="1020/1020">1,020 / 1,020</b><span>rectangle runs passed</span></div>
+        <div><b class="serif">First try</b><span>on the real robot, from both ends</span></div>
       </div>
-      <div class="proj-head"><span class="mono">Project 2 · Teaching · Khatai, Baku</span><h2 class="disp wipe" data-wipe>Hour of AI at School No. 29</h2></div>
-      <div class="pcols">
-        <div><p>Our team of four (Burla, Uğur, Esma and me) ran an Hour of AI session at General Mahammad Asadov School No. 29 in Khatai, Baku. The kids used MakeCode Arcade's Bug Arena, where you code a bug that paints the screen and competes against AI bugs.</p><p>We taught from the official Bug Arena slides in Azerbaijani and added a few of our own about ADA University and SITE. Every child went home with a certificate, and we cut the footage into a recap video.</p></div>
-        <div><div class="tags"><span>MakeCode Arcade</span><span>Teaching</span><span>Team leader</span></div>
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/oT9SDhfhUbk" title="Project 2 recap video: Hour of AI at School No. 29" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <a class="btn line" href="https://www.youtube.com/watch?v=oT9SDhfhUbk"><span data-roll>Watch on YouTube</span></a>
-        </div>
+      <div class="thumbs three" data-stagger>
+        <figure class="shot"><img src="assets/img/p3-track.jpg" alt="Our EV3 robot at the start of the complex tape track" width="1600" height="973" loading="lazy"><figcaption class="mono">The real complex track, with our robot at the start</figcaption></figure>
+        <figure class="shot"><img src="assets/img/p3-heatmap.jpg" alt="Simulator trace of the final code on the whole complex track, coloured by time" width="1027" height="1078" loading="lazy"><figcaption class="mono">Four minutes on the complex track with no stalls</figcaption></figure>
+        <figure class="shot"><img src="assets/img/p3-presenting.jpg" alt="Satiar pointing at the track map on a screen during the presentation" width="1600" height="890" loading="lazy"><figcaption class="mono">Walking the class through our route</figcaption></figure>
       </div>
-    </article>
-    <article class="proj" id="p3">
-      <figure class="lead"><img src="assets/img/p3-simulator.jpg" alt="Simulator runs of one program on both tracks, starting from either end" width="1600" height="588" loading="lazy"><figcaption class="mono">One program, both tracks, in the simulator</figcaption></figure>
-      <div class="gallery">
-        <figure><img src="assets/img/p3-track.jpg" alt="Our EV3 robot at the start of the complex tape track" width="1600" height="973" loading="lazy"><figcaption class="mono">The real complex track, with our robot at the start</figcaption></figure>
-        <figure><img src="assets/img/p3-heatmap.jpg" alt="Simulator trace of the final code on the whole complex track, coloured by time" width="1027" height="1078" loading="lazy"><figcaption class="mono">Four minutes on the complex track with no stalls</figcaption></figure>
-        <figure><img src="assets/img/p3-presenting.jpg" alt="Satiar pointing at the track map on a screen during the presentation" width="1600" height="890" loading="lazy"><figcaption class="mono">Walking the class through our route</figcaption></figure>
+      <p class="prob" data-rise>Problems we hit: the first version froze at start-up waiting for a marker motor we didn't have, and at higher speeds the robot swung through corners in wide arcs.</p>
+    </div>
+  </article>
+
+  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" stroke="#3d63c9" d="M0 18C320 2 620 4 900 22s380 28 540 18"/>
+    <path pathLength="1" stroke="rgba(255,255,255,.12)" d="M0 34C300 22 640 22 920 38s360 20 520 12"/>
+  </svg>
+  <article class="proj flip" id="p4">
+    <div class="pmedia" data-rise>
+      <div class="thumbs tall">
+        <figure class="shot"><img src="assets/img/p4-rtu-inside.jpg" alt="Inside an RTU panel: a column of relays with yellow wiring and cable ducts on both sides" width="546" height="800" loading="lazy"><figcaption class="mono">Inside one of the panels</figcaption></figure>
+        <figure class="shot"><img src="assets/img/p4-rtu-panel.jpg" alt="The front of a finished RTU panel with a green and a red indicator light and two switches" width="567" height="800" loading="lazy"><figcaption class="mono">A finished RTU panel</figcaption></figure>
+        <figure class="shot"><img src="assets/img/p4-power-plant.jpg" alt="Cooling towers and transmission lines behind a green field" width="598" height="800" loading="lazy"><figcaption class="mono">Power plant and transmission lines</figcaption></figure>
       </div>
-      <div class="proj-head"><span class="mono">Project 3 · Robotics · Team 55</span><h2 class="disp wipe" data-wipe>EV3 line follower</h2></div>
-      <div class="stats">
-        <div><b>2,547 / 2,550</b><span>complex-track runs passed in the simulator</span></div>
-        <div><b>1,020 / 1,020</b><span>rectangle runs passed</span></div>
-        <div><b>1st try</b><span>on the real track, from both ends</span></div>
-      </div>
-      <div class="pcols">
-        <div><p>Team 55 had to program a LEGO Mindstorms EV3 to follow black tape on two tracks: a simple rectangle and a complex route with a shortcut, a filled black box and stray lines to ignore. One program had to handle both, with no calibration runs.</p><p>Our robot follows the left edge of the tape with a PD controller and uses the gyro as a compass to work out which end it started from. When it loses the line, it sweeps side to side until it finds it. I built a simulator to test the code before we touched the robot, and on the real track it worked from both ends on the first try.</p></div>
-        <div>
-          <div class="tags"><span>MakeCode JavaScript</span><span>PD control</span><span>Simulator</span><span>Team leader</span></div>
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/hSQahQ8GUxs" title="Project 3 video: EV3 line follower" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <a class="btn line" href="https://www.youtube.com/watch?v=hSQahQ8GUxs"><span data-roll>Watch on YouTube</span></a>
-          <div class="row"><a class="btn line" href="about.html#robot"><span data-roll>Drive It on My About Page</span></a></div>
-          <div class="prob"><h4>Problems we hit</h4><p class="muted">The first version froze at start-up waiting for a marker motor we didn't have, and at higher speeds the robot swung through corners in wide arcs.</p></div>
-        </div>
-      </div>
-    </article>
-  </div>
+    </div>
+    <div class="ptext">
+      <div class="kicker" data-rise><b>04</b>Internship · Jul – Aug 2024</div>
+      <h2 class="serif" data-mask>Internship at Saya Group</h2>
+      <p data-rise>In the summer of 2024 I interned at Saya Group in Tabriz, on site every day of my break. I assembled three electrical panels that will be installed at substations around the country.</p>
+      <p data-rise>The panels are RTUs (Remote Terminal Units), which monitor and control equipment in the country's power distribution network. My mentors and supervisors walked me through the work, and I learned a lot that I'll take into computer science.</p>
+      <div data-rise><ul class="tags"><li>RTU panels</li><li>Electrical wiring</li><li>On-site internship</li></ul></div>
+    </div>
+  </article>
+</div>
 </main>
 
 <footer>
   <div class="ft">
     <div>
-      <h4>Thanks for scrolling this far.</h4>
-      <a class="chip" href="https://github.com/Satiars">GitHub</a>
+      <p>Computer science student at ADA University, Baku</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="https://github.com/Satiars">GitHub</a>
+        <a href="https://www.linkedin.com/in/satiar-seifi">LinkedIn</a>
+      </nav>
     </div>
-    <nav aria-label="Footer">
-      <a href="index.html"><span data-roll>Home</span></a>
-      <a href="about.html"><span data-roll>About</span></a>
-      <a href="projects.html"><span data-roll>Projects</span></a>
-    </nav>
+    <a class="src" href="https://github.com/Satiars/Satiars.github.io">View the source on GitHub <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
   </div>
-  <div class="word" aria-hidden="true">Satiar Seifi</div>
-  <div class="fb mono"><span>© 2026 Satiar Seifi · Made for SITE 1101 at ADA University</span><a href="https://github.com/Satiars/Satiars.github.io">View the source on GitHub</a></div>
+  <div class="fwrap">
+    <div class="fword" aria-hidden="true">Satiar</div>
+    <svg class="fwaves" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a8a"/><stop offset="1" stop-color="#0a1840"/></linearGradient></defs>
+    <path fill="#070c19" d="M0 40C220 10 420 18 640 46s470 40 800-6V260H0z"/>
+    <path fill="#0a1430" d="M0 110c260-36 520-30 780 0s470 22 660-20V260H0z"/>
+    <path fill="#0d1d4a" d="M0 170c300-30 560-26 820 2s420 18 620-12V260H0z"/>
+    <path fill="url(#fw)" d="M0 220c280-22 600-20 860 4s400 12 580-8V260H0z"/>
+  </svg>
+    <div class="fcopy"><span>© 2026 Satiar Seifi. Made for SITE 1101 at ADA University.</span></div>
+  </div>
 </footer>
 </body>
 </html>
