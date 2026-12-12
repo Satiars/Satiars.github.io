@@ -4,9 +4,6 @@ export const $$ = (selector, root = document) => [...root.querySelectorAll(selec
 
 export const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const hasFinePointer = matchMedia('(pointer: fine)').matches;
-// Cursor effects (liquid name, portrait colour reveal, letter roll, custom cursor).
-// Switched off for now; set to true to bring them back.
-export const HOVER_EFFECTS = false;
 
 export const DPR = Math.min(devicePixelRatio || 1, 2);
 

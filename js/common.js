@@ -1,73 +1,46 @@
-// Behaviour every page needs: letter roll, custom cursor, wipe reveals, smooth scroll.
-import { $, $$, prefersReducedMotion, hasFinePointer, HOVER_EFFECTS } from './utils.js';
+// Behaviour every page needs: reveals, wave dividers, smooth scroll, the footer
+// name and the page-change cover.
+import { $, $$, prefersReducedMotion } from './utils.js';
 
 const root = document.documentElement;
 export const hasGsap = Boolean(window.gsap && window.ScrollTrigger);
 export let lenis = null;
 
-// Split link text into letters so each one can roll on hover.
-function initLetterRoll() {
-  $$('[data-roll]').forEach((el) => {
-    const text = el.textContent;
-    const letters = [...text].map((char, i) =>
-      `<span class="rl" style="--i:${i}">${char === ' ' ? '&nbsp;' : char}</span>`).join('');
-    el.classList.add('roll');
-    el.innerHTML = `<span class="sr">${text}</span><span aria-hidden="true">${letters}</span>`;
+// Headings marked [data-mask] rise line by line, so split them into lines first.
+function splitLines(el) {
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute('aria-label', el.textContent.trim());
+  el.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+  const lines = [];
+  let top = null;
+  $$('.w', el).forEach((w) => {
+    if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; }
+    lines[lines.length - 1].push(w.textContent);
   });
+  el.innerHTML = lines.map((line, i) =>
+    `<span class="ln" aria-hidden="true"><span style="--d:${i * 80}ms">${line.join(' ')}</span></span>`).join('');
 }
 
-function initCursor() {
-  const cursor = $('.cur');
-  if (!cursor || !hasFinePointer) return;
-  root.classList.add('fine');
-  let x = -99, y = -99, targetX = -99, targetY = -99;
-  addEventListener('pointermove', (e) => {
-    targetX = e.clientX;
-    targetY = e.clientY;
-    cursor.classList.toggle('big', Boolean(e.target.closest?.('[data-view]')));
-  }, { passive: true });
-  (function follow() {
-    x += (targetX - x) * 0.25;
-    y += (targetY - y) * 0.25;
-    cursor.style.transform = `translate(${x}px,${y}px)`;
-    requestAnimationFrame(follow);
-  })();
-}
-
-// A burgundy bar slides over each [data-wipe] element, then uncovers it.
-function playWipe(el) {
-  const bar = $(':scope > .wb', el);
-  const easing = 'cubic-bezier(.7,0,.2,1)';
-  if (prefersReducedMotion) { el.classList.add('done'); return; }
-  bar.animate(
-    [{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transform: 'scaleX(1)', transformOrigin: 'left' }],
-    { duration: 380, easing, fill: 'forwards' },
-  ).onfinish = () => {
-    el.classList.add('done');
-    bar.animate(
-      [{ transform: 'scaleX(1)', transformOrigin: 'right' }, { transform: 'scaleX(0)', transformOrigin: 'right' }],
-      { duration: 420, easing, fill: 'forwards' },
-    );
-  };
-}
-
-function initWipes() {
-  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    observer.unobserve(entry.target);
-    playWipe(entry.target);
-  }), { threshold: 0.2 });
-
-  $$('[data-wipe]').forEach((el) => {
-    const content = document.createElement('span');
-    const bar = document.createElement('span');
-    content.className = 'wc';
-    bar.className = 'wb';
-    content.append(...el.childNodes);
-    el.append(content, bar);
-    el.classList.add('ready');
-    observer.observe(el);
+function initReveals() {
+  $$('[data-mask]').forEach(splitLines);
+  // siblings that rise together get an 80 ms stagger
+  $$('[data-stagger]').forEach((group) =>
+    [...group.children].forEach((child, i) => { child.dataset.rise = ''; child.style.setProperty('--d', `${i * 80}ms`); }));
+  const targets = $$('[data-rise],[data-mask],.divider');
+  if (prefersReducedMotion) { targets.forEach((el) => el.classList.add('in')); return; }
+  // check on scroll rather than with an IntersectionObserver: content that starts
+  // hidden (About's Read mode) or is added later still gets revealed
+  // the list is read fresh each time, so content added by a page script is included
+  const check = () => $$('[data-rise]:not(.in),[data-mask]:not(.in),.divider:not(.in)').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.height && rect.top < innerHeight - 40) el.classList.add('in');  // skip hidden or below the fold
   });
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; check(); }); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  document.addEventListener('click', () => setTimeout(check, 50));  // e.g. switching About modes
+  check();
 }
 
 function initSmoothScroll() {
@@ -82,7 +55,7 @@ function initSmoothScroll() {
   }
 }
 
-export function scrollToElement(el, offset = -80) {
+export function scrollToElement(el, offset = -96) {
   if (lenis) { lenis.scrollTo(el, { offset }); return; }
   const top = el.getBoundingClientRect().top + scrollY + offset;
   scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
@@ -98,12 +71,55 @@ function initAnchors() {
   }));
 }
 
+// The giant "Satiar" in the footer rises out of the waves as you reach the bottom.
+function initFooterWord() {
+  const word = $('.fword'), wrap = $('.fwrap');
+  if (!word || !wrap) return;
+  if (prefersReducedMotion) { word.style.setProperty('--rise', '0%'); return; }
+  const update = () => {
+    const rect = wrap.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight - rect.top) / rect.height));
+    word.style.setProperty('--rise', `${(1 - progress) * 45}%`);
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+// Page change: the front waves rise to cover the screen, the next page loads,
+// then they fall away. Only for links to the site's own pages.
+function initPageCover() {
+  const cover = $('.cover');
+  if (!cover || prefersReducedMotion) return;
+  if (sessionStorage.getItem('cover') === '1') {
+    sessionStorage.removeItem('cover');
+    cover.classList.add('out');
+    // once it has fallen away, take it out of the way for good
+    setTimeout(() => cover.classList.remove('out'), 800);
+  }
+  $$('a[href$=".html"],a[href*=".html#"]').forEach((link) => link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname) return;  // same page: let anchors work
+    e.preventDefault();
+    cover.classList.remove('out');
+    cover.classList.add('up');
+    try { sessionStorage.setItem('cover', '1'); } catch { /* ignore */ }
+    setTimeout(() => { location.href = url.href; }, 460);
+  }));
+  // coming back with the browser's back button restores the old page: clear the cover
+  addEventListener('pageshow', (e) => { if (e.persisted) cover.classList.remove('up', 'out'); });
+}
+
 if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
 if (prefersReducedMotion || !hasGsap) root.classList.add('nomo');
-if (HOVER_EFFECTS) {
-  initLetterRoll();
-  initCursor();
-}
-initWipes();
 initSmoothScroll();
 initAnchors();
+initFooterWord();
+initPageCover();
+// wait for the fonts (so line splitting measures the real heading widths) and for
+// every page script to run (so content they add is included)
+Promise.all([
+  document.fonts?.ready ?? Promise.resolve(),
+  new Promise((resolve) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', resolve) : resolve())),
+]).then(initReveals);

@@ -1,51 +1,85 @@
-/* Shared pieces: nav, buttons, wipe reveal, footer, cursor */
+/* Shared pieces: wave background, nav, buttons, tags, reveals, footer, page cover */
+
+/* the live wave canvas sits fixed behind the hero / page header */
+#waves{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;background:var(--bg)}
+main,footer{position:relative;z-index:1}
+
 /* nav */
-.nav{position:fixed;inset:0 0 auto 0;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);z-index:50;background:linear-gradient(var(--i0) 30%,rgba(10,10,10,0))}
-.logo{display:flex;align-items:center;gap:12px;font:500 14px var(--body);letter-spacing:.02em}
-.logo i{width:14px;height:14px;background:var(--b);display:block}
-.links{display:flex;align-items:center;gap:clamp(14px,3vw,46px);font:500 14px var(--body);letter-spacing:.02em}
-.links a{display:flex;align-items:center;gap:10px;color:var(--m);min-height:44px}
-.links a.on{color:var(--p)}.links a.on::before{content:"";width:6px;height:6px;background:var(--p)}
-.gh{width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;display:grid;place-items:center;color:var(--p)!important;transition:background .2s}
-.gh:hover{background:var(--i2)}
-.roll{display:inline-flex;overflow:hidden;height:1.25em;line-height:1.25em}
-.roll .rl{display:inline-block;text-shadow:0 1.25em currentColor;transition:transform .42s var(--ease);transition-delay:calc(var(--i)*16ms)}
-a:hover .roll .rl,button:hover .roll .rl{transform:translateY(-1.25em)}
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;font:600 15px var(--body);border:1px solid var(--p);transition:background .2s,color .2s}
-.btn.solid{background:var(--b);border-color:var(--b)}
-.btn.solid:hover{background:#6d0808}
-.btn.line:hover{background:var(--p);color:var(--i0)}
-.btn.soon{border-color:var(--ln);color:var(--m);cursor:default}
-.btn svg{flex:none}
-.row{display:flex;flex-wrap:wrap;gap:16px}
-/* wipe */
-.wipe{position:relative;display:block}
-.wipe>.wb{position:absolute;inset:-2px -4px;background:var(--b);transform:scaleX(0);transform-origin:left;z-index:2;pointer-events:none}
-.wipe>.wc{display:block}
-.js .wipe>.wc,.js .wipe:not(.ready){opacity:0}
-.js .wipe.done>.wc{opacity:1}
-.js.nomo .wipe,.js.nomo .wipe>.wc{opacity:1}
-/* footer */
-footer{padding:clamp(80px,12vw,160px) var(--g) 32px;border-top:1px solid var(--ln)}
-.ft{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
-.ft h4{font:400 clamp(22px,2vw,28px) var(--body);margin:0 0 22px;color:var(--m)}
-.ft nav{display:grid;gap:6px;text-align:right;font:500 14px var(--body);text-transform:uppercase}
-.ft nav a{min-height:28px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ln);font:600 14px var(--body)}
-.chip:hover{background:var(--i2)}
-.word{font:900 17.6vw/.8 var(--disp);text-transform:uppercase;margin:clamp(40px,6vw,80px) 0 40px;white-space:nowrap;letter-spacing:-.01em}
-.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-/* cursor */
-.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--p);pointer-events:none;z-index:99;display:none;place-items:center;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s;mix-blend-mode:difference}
-.cur span{font:600 13px var(--body);color:var(--p);opacity:0;transition:opacity .2s}
-.fine .cur{display:grid}
-.fine,.fine *{cursor:none!important}
-.cur.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--b);mix-blend-mode:normal}
-.cur.big span{opacity:1}
+.nav{position:fixed;inset:0 0 auto 0;height:92px;display:flex;align-items:flex-start;justify-content:space-between;padding:20px clamp(16px,2.8vw,40px) 0;z-index:50;pointer-events:none}
+.nav>*{pointer-events:auto}
+.brand{font:italic 400 28px/1 var(--serif);margin-top:10px;transition:opacity .4s var(--ease)}
+.pill{position:absolute;left:50%;top:20px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-ln);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pill a{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font:500 14px/1.2 var(--body);color:rgba(245,245,247,.72);transition:color .2s,background .2s}
+.pill a:hover{color:#f5f5f7;background:rgba(255,255,255,.06)}
+.pill a.on{background:rgba(27,58,138,.9);color:#f5f5f7}
+.pill svg{flex:none}
+.meta{text-align:right;margin-top:10px;font:400 12px/1.6 var(--mono);text-transform:uppercase;transition:opacity .4s var(--ease)}
+.meta span{display:block;color:var(--m)}
+
+/* buttons and tags */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px var(--body);color:var(--p);transition:background .22s var(--ease),border-color .22s}
+.btn.solid{background:var(--blue)}
+.btn.solid:hover{background:#2448a8}
+.btn.glass{background:var(--glass);border:1px solid var(--glass-ln);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.glass:hover{background:rgba(255,255,255,.14)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font:400 13px var(--body);color:var(--p)}
+.kicker{display:flex;gap:16px;font:400 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.kicker b{font-weight:400;color:var(--blue-t)}
+
+/* reveals: body text fades up 12px; headings rise line by line behind a mask */
+.js [data-rise]{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-rise].in{opacity:1;transform:none}
+.js [data-mask] .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.js [data-mask] .ln>span{display:block;transform:translateY(105%);transition:transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-mask].in .ln>span{transform:none}
+
+/* wave divider: a thin wave line that draws left to right */
+.divider{display:block;width:100%;height:60px;overflow:visible}
+.divider path{fill:none;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease)}
+.divider path+path{transition-delay:.15s}
+.divider.in path,.nomo .divider path{stroke-dashoffset:0}
+
+/* page header (About, Projects): the waves show behind it */
+.phead{position:relative;min-height:min(640px,100svh);padding:clamp(120px,11vw,150px) var(--g) clamp(64px,8vw,100px)}
+.phead-in{display:grid;grid-template-columns:minmax(0,1fr) min(360px,30vw);gap:clamp(32px,6vw,100px);align-items:start}
+.title{font-size:clamp(72px,10vw,140px)}
+.phead .lede{font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:rgba(242,238,232,.88);max-width:600px;margin:20px 0 36px}
+.phead-in.solo{grid-template-columns:1fr}
+
+/* footer: the giant name rises out of the footer waves */
+footer{position:relative;z-index:1;padding:clamp(72px,10vw,120px) var(--g) 0;background:var(--bg);overflow:hidden}
+.ft{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
+.ft p{margin:0 0 12px;color:var(--m);font-size:17px}
+.ft nav{display:flex;gap:28px;flex-wrap:wrap;font:500 15px var(--body)}
+.ft nav a,.ft .src{min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.ft a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.fwrap{position:relative;height:clamp(200px,30vw,420px);margin:clamp(24px,4vw,48px) calc(var(--g) * -1) 0}
+.fword{position:absolute;left:50%;top:-6%;transform:translate(-50%,var(--rise,40%));font:italic 400 clamp(150px,30vw,430px)/.9 var(--serif);white-space:nowrap;color:#e9e4dc;letter-spacing:-.02em;z-index:1;background:linear-gradient(#f2eee8 45%,#bdb6ac);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fwaves{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:2;display:block}
+.fcopy{position:absolute;left:var(--g);right:var(--g);bottom:18px;z-index:3;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(242,238,232,.78)}
+
+/* page change: the front waves rise to cover the screen, then fall away */
+.cover{position:fixed;inset:0;z-index:90;pointer-events:none;transform:translateY(calc(100% + 90px));will-change:transform}
+.cover svg{position:absolute;left:0;top:-80px;width:100%;height:82px;display:block}
+.cover div{position:absolute;inset:0;background:linear-gradient(#0d2058,#05080f 70%)}
+.cover.up{transform:translateY(0);transition:transform .45s cubic-bezier(.7,0,.3,1)}
+.cover.out{transform:translateY(0);animation:cover-out .55s var(--ease) .05s forwards}
+@keyframes cover-out{to{transform:translateY(-110%)}}
+
 @media (max-width:760px){
- .links .roll{font-size:12px}.links{gap:14px}.logo span{display:none}
+ .nav{height:76px;padding-top:14px}
+ .pill{top:14px;padding:4px}.pill a{padding:8px 11px;font-size:13px}.pill a .gh-t{display:none}
+ .brand{font-size:22px}
+ .meta{display:none}
+ .ft nav{gap:18px}
+ .phead-in{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.roll .rl{transition:none}}
-.row>.wc{display:flex;flex-wrap:wrap;gap:16px}
-.links .gh{justify-content:center}
+@media (max-width:420px){.brand{margin-top:8px}.pill{left:auto;right:12px;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .js [data-rise],.js [data-mask] .ln>span{transition:opacity .2s;transform:none}
+ .cover{display:none}
+}
+/* everything after the hero / header is opaque, so the fixed wave canvas only shows up top */
+.band,.strip,.plist,#read-mode{background-color:var(--bg)}
